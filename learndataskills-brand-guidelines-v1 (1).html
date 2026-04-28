@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Guidelines · LearnDataSkills</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2563EB;--blue-dark:#1D4ED8;--blue-light:#EFF6FF;--blue-mid:#DBEAFE;
+  --cyan:#06B6D4;--navy:#0F172A;--s5:#64748B;--s4:#94A3B8;--s3:#CBD5E1;
+  --s2:#E2E8F0;--s1:#F1F5F9;--bg:#F8FAFC;--amber:#FCD34D;
+  --green:#16A34A;--red:#DC2626;--orange:#EA580C;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--navy);-webkit-font-smoothing:antialiased}
+
+/* ── SIDENAV ── */
+.sidenav{position:fixed;top:0;left:0;height:100vh;width:224px;background:#0A0F1E;padding:28px 0;z-index:100;display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.05)}
+.sn-logo{padding:0 22px 22px}
+.sn-wordmark{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;font-weight:700;letter-spacing:-.2px;color:white;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.sn-sub{font-size:10px;color:rgba(255,255,255,.25);font-weight:500;letter-spacing:.5px}
+.sn-divider{height:1px;background:rgba(255,255,255,.06);margin:0 0 10px}
+.sn-items{padding:4px 0;flex:1;overflow-y:auto}
+.sn-item{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:12px;font-weight:500;color:rgba(255,255,255,.38);cursor:pointer;transition:all .15s;border-left:2px solid transparent;text-decoration:none}
+.sn-item:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.03)}
+.sn-item.active{color:white;border-left-color:var(--cyan);background:rgba(6,182,212,.07)}
+.sn-item.locked{color:rgba(255,255,255,.55)}
+.sn-item.locked .sn-check{opacity:1;color:#4ade80}
+.sn-num{font-size:10px;font-weight:700;color:rgba(255,255,255,.18);min-width:16px;font-variant-numeric:tabular-nums}
+.sn-item.active .sn-num,.sn-item.locked .sn-num{color:var(--cyan)}
+.sn-check{font-size:10px;margin-left:auto;opacity:0}
+.sn-lock{font-size:10px;margin-left:auto;color:rgba(255,255,255,.2)}
+
+/* ── LAYOUT ── */
+.wrap{margin-left:224px}
+
+/* ── HEADER ── */
+.page-header{background:linear-gradient(145deg,#0F172A 0%,#1e3a8a 55%,#0e7490 100%);padding:44px 64px 40px;position:relative;overflow:hidden}
+.page-header::before{content:'';position:absolute;top:-60px;right:-60px;width:320px;height:320px;background:radial-gradient(circle,rgba(6,182,212,.15) 0%,transparent 65%);pointer-events:none}
+.ph-inner{position:relative;z-index:1}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:20px;height:2px;background:var(--cyan);border-radius:1px;flex-shrink:0}
+.page-header h1{font-family:'Instrument Serif',serif;font-size:clamp(24px,3.5vw,40px);color:white;letter-spacing:-.7px;line-height:1.12;margin-bottom:8px}
+.page-header h1 em{font-style:italic;color:#93C5FD}
+.page-header p{font-size:13px;color:rgba(255,255,255,.42);line-height:1.65;max-width:520px}
+
+.main{max-width:880px;margin:0 auto;padding:56px 64px 96px}
+
+/* ── SECTION LABEL ── */
+.sec-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--s2)}
+.sec-block{margin-bottom:56px}
+
+/* ── LOCKED BANNER ── */
+.locked-banner{background:linear-gradient(135deg,#0F172A,#1e3a8a);border-radius:16px;padding:28px 32px;display:flex;align-items:center;gap:24px;margin-bottom:20px}
+.lb-mark{flex-shrink:0}
+.lb-info{flex:1}
+.lb-info h3{font-family:'Instrument Serif',serif;font-size:22px;color:white;letter-spacing:-.3px;margin-bottom:4px}
+.lb-info p{font-size:15px;color:rgba(255,255,255,.45);line-height:1.65}
+.lb-badge{background:#4ade80;color:#052e16;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;white-space:nowrap;display:flex;align-items:center;gap:5px;flex-shrink:0}
+
+/* symbol breakdown */
+.symbol-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.sym{background:white;border:1.5px solid var(--s2);border-radius:12px;padding:16px 18px;display:flex;align-items:flex-start;gap:12px}
+.sym-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:2px}
+.sym-text h5{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.sym-text p{font-size:13px;color:var(--s5);line-height:1.6}
+
+/* lockup grid */
+.lockup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.lg-panel{border-radius:12px;padding:22px 20px;display:flex;align-items:center;gap:12px}
+.lg-wh{background:white;border:1.5px solid var(--s2)}
+.lg-bg{background:var(--bg);border:1.5px solid var(--s2)}
+.lg-dk{background:var(--navy)}
+.lg-bl{background:var(--blue)}
+.lg-lbl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:10px;color:var(--s4)}
+.lg-dk .lg-lbl,.lg-bl .lg-lbl{color:rgba(255,255,255,.3)}
+.lg-wrap{display:flex;flex-direction:column;align-items:flex-start}
+.wm{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:700;letter-spacing:-.35px;line-height:1;white-space:nowrap}
+.wl{color:var(--navy)}.wd{color:var(--blue)}.ws{color:var(--s4)}
+.dk .wl{color:white}.dk .wd{color:#93C5FD}.dk .ws{color:rgba(255,255,255,.35)}
+.bl .wl{color:white}.bl .wd{color:#BFDBFE}.bl .ws{color:rgba(255,255,255,.42)}
+
+/* size scale */
+.size-scale{display:flex;align-items:flex-end;gap:20px;background:var(--s1);border-radius:12px;padding:20px 24px;flex-wrap:wrap}
+.si{display:flex;flex-direction:column;align-items:center;gap:8px}
+.si-lbl{font-size:9.5px;font-weight:600;color:var(--s4)}
+
+/* ── COLOR SECTION ── */
+.color-hero{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.color-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.color-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+
+.swatch{border-radius:14px;overflow:hidden;border:1.5px solid rgba(0,0,0,.06)}
+.swatch-fill{height:80px;position:relative}
+.swatch-fill.tall{height:120px}
+.swatch-info{background:white;padding:12px 14px}
+.swatch-name{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.swatch-hex{font-size:11px;color:var(--s4);font-family:'DM Mono',monospace,sans-serif;margin-bottom:4px}
+.swatch-use{font-size:11px;color:var(--s5);line-height:1.4}
+.swatch-tag{position:absolute;top:8px;left:8px;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;background:rgba(255,255,255,.15);color:white;letter-spacing:.5px}
+
+/* usage rules */
+.usage-rule{background:white;border:1.5px solid var(--s2);border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.ur-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.ur-text h5{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.ur-text p{font-size:12px;color:var(--s5);line-height:1.5}
+
+/* contrast badges */
+.contrast-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.cb{border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.cb-label{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.cb-pair{font-size:12px;font-weight:600}
+.cb-ratio{font-size:11px;opacity:.7}
+.cb-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:8px;display:inline-block;margin-top:2px}
+.pass{background:#DCFCE7;color:#15803D}
+.fail{background:#FEE2E2;color:#B91C1C}
+
+/* semantic colours */
+.semantic-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sem{border-radius:12px;overflow:hidden;border:1.5px solid rgba(0,0,0,.05)}
+.sem-fill{height:56px}
+.sem-info{background:white;padding:10px 12px}
+.sem-name{font-size:11.5px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.sem-use{font-size:11px;color:var(--s5)}
+
+/* ── TYPOGRAPHY SECTION ── */
+.type-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.type-card{background:white;border:1.5px solid var(--s2);border-radius:14px;overflow:hidden}
+.type-card-header{padding:20px 24px 16px;border-bottom:1px solid var(--s1)}
+.type-card-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.type-card-name{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.type-card-sub{font-size:12px;color:var(--s5)}
+.type-card-body{padding:20px 24px}
+.type-specimen{font-size:30px;line-height:1.15;color:var(--navy);margin-bottom:12px}
+.type-weights{display:flex;flex-direction:column;gap:0}
+.tw{display:flex;align-items:baseline;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--s1)}
+.tw:last-child{border-bottom:none}
+.tw-meta{font-size:10.5px;color:var(--s4);font-weight:500;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+
+/* type scale */
+.scale-table{background:white;border:1.5px solid var(--s2);border-radius:14px;overflow:hidden;margin-bottom:20px}
+.st-row{display:grid;grid-template-columns:72px 1fr 180px;align-items:start;padding:13px 22px;border-bottom:1px solid var(--s1);gap:16px}
+.st-row:last-child{border-bottom:none}
+.st-row.st-head-row{background:var(--s1);padding:9px 22px}
+.st-head{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)}
+.st-step{font-size:10.5px;font-weight:700;color:var(--blue);padding-top:4px}
+.st-meta{font-size:11px;color:var(--s4);line-height:1.5}
+
+/* usage pills */
+.type-usage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.tu{background:white;border:1.5px solid var(--s2);border-radius:10px;padding:14px 16px}
+.tu-role{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:5px}
+.tu-face{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.tu-spec{font-size:13px;color:var(--s5);line-height:1.6}
+
+/* code specimen */
+.code-specimen{background:#0F172A;border-radius:12px;padding:20px 24px;margin-bottom:16px;font-size:12.5px;line-height:1.85;color:#94A3B8}
+.code-specimen .kw{color:#93C5FD}
+.code-specimen .val{color:#6EE7B7}
+.code-specimen .str{color:#FCD34D}
+.code-specimen .cm{color:#475569;font-style:italic}
+
+/* pairing demo */
+.pairing-demo{background:white;border:1.5px solid var(--s2);border-radius:14px;padding:28px 32px;margin-bottom:20px}
+.pd-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.pd-heading{font-family:'Instrument Serif',serif;font-size:28px;color:var(--navy);letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+.pd-heading em{font-style:italic;color:var(--blue)}
+.pd-body{font-size:14px;color:var(--s5);line-height:1.75;margin-bottom:14px;max-width:520px}
+.pd-code{font-size:12.5px;color:#0F172A;background:var(--s1);padding:3px 8px;border-radius:5px;display:inline-block;border:1px solid var(--s2)}
+.pd-cta{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:white;font-size:13px;font-weight:700;padding:9px 18px;border-radius:8px;margin-top:12px}
+
+/* ── UI COMPONENTS ── */
+.comp-group{margin-bottom:32px}
+.comp-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--s4);margin-bottom:14px}
+.comp-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:white;border:1.5px solid var(--s2);border-radius:12px;padding:20px 24px;margin-bottom:10px}
+.comp-row-dark{background:var(--navy);border-color:rgba(255,255,255,.08)}
+.comp-spec{background:var(--s1);border-radius:10px;padding:14px 18px;font-size:11.5px;color:var(--s5);line-height:1.6;margin-bottom:10px}
+.comp-spec strong{color:var(--navy)}
+.comp-spec code{font-family:'DM Mono',monospace;font-size:11px;background:white;padding:1px 5px;border-radius:4px;border:1px solid var(--s2);color:var(--blue)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-weight:700;border-radius:8px;cursor:pointer;border:none;transition:all .15s;white-space:nowrap;letter-spacing:-.1px}
+.btn-lg{padding:11px 22px;font-size:15px}
+.btn-md{padding:9px 18px;font-size:13px}
+.btn-sm{padding:6px 13px;font-size:12px}
+.btn-primary{background:var(--blue);color:white;box-shadow:0 1px 3px rgba(37,99,235,.3)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-secondary{background:white;color:var(--navy);border:1.5px solid var(--s2)}
+.btn-secondary:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.btn-ghost{background:transparent;color:var(--blue);border:1.5px solid transparent}
+.btn-ghost:hover{background:var(--blue-light);border-color:var(--blue-mid)}
+.btn-danger{background:#FEF2F2;color:#DC2626;border:1.5px solid #FECACA}
+.btn-danger:hover{background:#DC2626;color:white}
+.btn-disabled{opacity:.45;cursor:not-allowed}
+
+/* Inputs */
+.inp-wrap{display:flex;flex-direction:column;gap:5px;min-width:200px}
+.inp-label{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:.2px}
+.inp-hint{font-size:11px;color:var(--s4)}
+.inp-err{font-size:11px;color:#DC2626}
+.inp{width:100%;font-family:inherit;font-size:13.5px;color:var(--navy);background:white;border:1.5px solid var(--s2);border-radius:8px;padding:9px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+.inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.inp.inp-error{border-color:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,.1)}
+.inp.inp-success{border-color:#16A34A}
+.inp-icon-wrap{position:relative}
+.inp-icon-wrap .inp{padding-left:36px}
+.inp-icon-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.badge-blue{background:var(--blue-light);color:var(--blue);border:1px solid var(--blue-mid)}
+.badge-green{background:#DCFCE7;color:#15803D;border:1px solid #BBF7D0}
+.badge-amber{background:#FEF9C3;color:#92400E;border:1px solid #FDE68A}
+.badge-red{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.badge-slate{background:var(--s1);color:var(--s5);border:1px solid var(--s2)}
+.badge-navy{background:var(--navy);color:white;border:1px solid transparent}
+.badge-dot::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+/* Cards */
+.card-comp{background:white;border:1.5px solid var(--s2);border-radius:14px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.card-comp:hover{box-shadow:0 8px 24px rgba(37,99,235,.1);transform:translateY(-2px)}
+.card-img{height:100px;background:linear-gradient(135deg,#1e3a8a,#0e7490);display:flex;align-items:center;justify-content:center;position:relative}
+.card-tag{position:absolute;top:10px;left:10px}
+.card-body-comp{padding:16px 18px}
+.card-meta{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.card-title{font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-.25px;margin-bottom:5px;line-height:1.25}
+.card-desc{font-size:15px;color:var(--s5);line-height:1.65;margin-bottom:12px}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--s1)}
+.card-author{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--s5)}
+.card-avatar{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#06B6D4);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:white;flex-shrink:0}
+
+/* Progress bar */
+.prog-bar{height:6px;background:var(--s2);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+
+/* Alerts */
+.alert{border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.alert-info{background:#EFF6FF;border:1px solid #BFDBFE}
+.alert-success{background:#F0FDF4;border:1px solid #BBF7D0}
+.alert-warning{background:#FFFBEB;border:1px solid #FDE68A}
+.alert-error{background:#FFF1F2;border:1px solid #FECACA}
+.alert-title{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.alert-body{font-size:15px;line-height:1.65}
+.alert-info .alert-body{color:#1E40AF}
+.alert-success .alert-body{color:#15803D}
+.alert-warning .alert-body{color:#92400E}
+.alert-error .alert-body{color:#B91C1C}
+
+/* component two-col spec layout */
+.comp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+
+/* ── DO'S & DON'TS ── */
+.dnd-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.dnd-card{border-radius:12px;overflow:hidden;border:1.5px solid}
+.dnd-do{border-color:#BBF7D0}
+.dnd-dont{border-color:#FECACA}
+.dnd-head{padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.dnd-do .dnd-head{background:#F0FDF4;color:#15803D}
+.dnd-dont .dnd-head{background:#FFF1F2;color:#B91C1C}
+.dnd-body{padding:16px;background:white}
+.dnd-body p{font-size:12.5px;color:var(--s5);line-height:1.6;margin-bottom:10px}
+.dnd-body p:last-child{margin-bottom:0}
+.dnd-example{border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.55;margin-top:10px}
+.dnd-do .dnd-example{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0}
+.dnd-dont .dnd-example{background:#FFF1F2;color:#991B1B;border:1px solid #FECACA;text-decoration-color:#FECACA}
+.dnd-category{font-size:12px;font-weight:700;color:var(--navy);margin:24px 0 12px;display:flex;align-items:center;gap:10px}
+.dnd-category::after{content:'';flex:1;height:1px;background:var(--s2)}
+
+/* final lockup */
+.final-lockup{background:linear-gradient(145deg,#0F172A 0%,#1e3a8a 60%,#0e7490 100%);border-radius:20px;padding:48px;text-align:center;position:relative;overflow:hidden;margin-top:48px}
+.final-lockup::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(6,182,212,.15) 0%,transparent 65%);pointer-events:none}
+.final-lockup-inner{position:relative;z-index:1}
+
+/* ── COMING SOON ── */
+.coming{background:white;border:1.5px dashed var(--s2);border-radius:14px;padding:32px;text-align:center;color:var(--s4);font-size:13px}
+.coming strong{display:block;font-size:14px;font-weight:700;color:var(--s5);margin-bottom:5px}
+.coming-done{background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:14px;padding:28px;text-align:center}
+.coming-done strong{display:block;font-size:14px;font-weight:700;color:#15803D;margin-bottom:4px}
+.coming-done p{font-size:13px;color:#16A34A}
+
+@media(max-width:800px){.sidenav{width:0;overflow:hidden}.wrap{margin-left:0}.main{padding:32px 24px 60px}.page-header{padding:32px 24px}.symbol-row{grid-template-columns:1fr}.lockup-grid{grid-template-columns:1fr}.color-hero,.color-row,.color-row-3,.semantic-row{grid-template-columns:1fr 1fr}.contrast-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- SIDENAV -->
+<nav class="sidenav">
+  <div class="sn-logo">
+    <div class="sn-wordmark">
+      <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="32" fill="url(#navg)"/>
+        <line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="15" cy="12" r="4" fill="white"/>
+        <circle cx="27" cy="12" r="4" fill="white"/>
+        <circle cx="37" cy="12" r="4" fill="white"/>
+        <circle cx="49" cy="12" r="4" fill="white"/>
+        <circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="32" cy="27" r="5.2" fill="white"/>
+        <circle cx="32" cy="27" r="2.2" fill="url(#navg)"/>
+        <rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/>
+        <circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="32" cy="52" r="4.8" fill="#FCD34D"/>
+        <circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <defs><linearGradient id="navg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+      </svg>
+      LearnDataSkills
+    </div>
+    <div class="sn-sub">Brand Guidelines v1.0</div>
+  </div>
+  <div class="sn-divider"></div>
+  <div class="sn-items">
+    <a class="sn-item locked" href="#s01"><span class="sn-num">01</span>Logo & Usage<span class="sn-check">✓</span></a>
+    <a class="sn-item locked" href="#s02"><span class="sn-num">02</span>Color Palette<span class="sn-check">✓</span></a>
+    <a class="sn-item locked" href="#s03"><span class="sn-num">03</span>Typography<span class="sn-check">✓</span></a>
+    <a class="sn-item locked" href="#s04"><span class="sn-num">04</span>Iconography<span class="sn-check">✓</span></a>
+    <a class="sn-item locked" href="#s05"><span class="sn-num">05</span>Voice & Tone<span class="sn-check">✓</span></a>
+    <a class="sn-item locked" href="#s06"><span class="sn-num">06</span>UI Components<span class="sn-check">✓</span></a>
+    <a class="sn-item locked" href="#s07"><span class="sn-num">07</span>Do's & Don'ts<span class="sn-check">✓</span></a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- HEADER -->
+<div class="page-header">
+  <div class="ph-inner">
+    <div class="eyebrow">Brand Guidelines · LearnDataSkills</div>
+    <h1>All sections. <br><em>Complete.</em></h1>
+    <p>All seven sections locked and approved — logo, colour, typography, iconography, voice & tone, UI components, and do's & don'ts. One document, one brand.</p>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 01 — LOCKED -->
+<!-- ═══════════════════════════════════════ -->
+<div class="sec-block" id="s01">
+  <div class="sec-label">01 — Logo & Usage <span style="color:#4ade80;margin-left:6px">✓ Locked</span></div>
+
+  <!-- Locked banner -->
+  <div class="locked-banner">
+    <div class="lb-mark">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="32" fill="url(#lbg)"/>
+        <line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="15" cy="12" r="4" fill="white"/>
+        <circle cx="27" cy="12" r="4" fill="white"/>
+        <circle cx="37" cy="12" r="4" fill="white"/>
+        <circle cx="49" cy="12" r="4" fill="white"/>
+        <circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="32" cy="27" r="5.2" fill="white"/>
+        <circle cx="32" cy="27" r="2.2" fill="url(#lbg)"/>
+        <rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/>
+        <circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="32" cy="52" r="4.8" fill="#FCD34D"/>
+        <circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <defs><linearGradient id="lbg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+      </svg>
+    </div>
+    <div class="lb-info">
+      <h3>D — Data Tree</h3>
+      <p>Branching decision tree canopy · 4 leaf knowledge nodes · root node · trunk · 4 learners + 1 amber teacher. Responsive mark: simplified at 16 & 24px, full detail at 32px+.</p>
+    </div>
+    <div class="lb-badge">✓ Locked</div>
+  </div>
+
+  <!-- Symbol breakdown -->
+  <div class="symbol-row">
+    <div class="sym">
+      <div class="sym-dot" style="background:linear-gradient(135deg,#2563EB,#06B6D4)"></div>
+      <div class="sym-text"><h5>Branching canopy</h5><p>A decision tree — the native language of code, SQL, ML. Knowledge structured and open.</p></div>
+    </div>
+    <div class="sym">
+      <div class="sym-dot" style="background:#FCD34D"></div>
+      <div class="sym-text"><h5>Amber teacher dot</h5><p>Elevated at centre. The guide who built the system and hands it down freely.</p></div>
+    </div>
+    <div class="sym">
+      <div class="sym-dot" style="background:#94A3B8"></div>
+      <div class="sym-text"><h5>4 learner dots</h5><p>Anyone, from any background. Gathered at the base where knowledge lands.</p></div>
+    </div>
+  </div>
+
+  <!-- Lockups -->
+  <div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--navy)">Lockup — mark + wordmark</div>
+  <div class="lockup-grid">
+    <div class="lg-panel lg-wh">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none"><use href="#fullmark"/></svg>
+      <div class="lg-wrap"><div class="wm" style="font-size:14px"><span class="wl">Learn</span><span class="wd">Data</span><span class="ws">Skills</span></div><div class="lg-lbl">White bg</div></div>
+    </div>
+    <div class="lg-panel lg-bg">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none"><use href="#fullmark"/></svg>
+      <div class="lg-wrap"><div class="wm" style="font-size:14px"><span class="wl">Learn</span><span class="wd">Data</span><span class="ws">Skills</span></div><div class="lg-lbl">Off-white bg</div></div>
+    </div>
+    <div class="lg-panel lg-dk dk">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none"><use href="#fullmark"/></svg>
+      <div class="lg-wrap"><div class="wm dk" style="font-size:14px"><span class="wl">Learn</span><span class="wd">Data</span><span class="ws">Skills</span></div><div class="lg-lbl">Dark navy</div></div>
+    </div>
+    <div class="lg-panel lg-bl bl">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none"><use href="#fullmark"/></svg>
+      <div class="lg-wrap"><div class="wm bl" style="font-size:14px"><span class="wl">Learn</span><span class="wd">Data</span><span class="ws">Skills</span></div><div class="lg-lbl">Brand blue</div></div>
+    </div>
+  </div>
+
+  <!-- Size scale -->
+  <div style="margin-bottom:8px;font-size:12px;font-weight:700;color:var(--navy)">Responsive scale</div>
+  <div class="size-scale">
+    <!-- 16px minimal -->
+    <div class="si">
+      <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="32" fill="url(#sc16)"/>
+        <line x1="32" y1="38" x2="32" y2="26" stroke="white" stroke-width="5" stroke-linecap="round"/>
+        <line x1="32" y1="26" x2="18" y2="14" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="32" y1="26" x2="46" y2="14" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="18" cy="14" r="6" fill="white"/>
+        <circle cx="46" cy="14" r="6" fill="white"/>
+        <circle cx="32" cy="26" r="5.5" fill="white"/>
+        <rect x="29" y="38" width="6" height="8" rx="3" fill="white"/>
+        <circle cx="32" cy="54" r="5" fill="#FCD34D"/>
+        <defs><linearGradient id="sc16" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+      </svg>
+      <div class="si-lbl">16px</div>
+    </div>
+    <!-- 24px -->
+    <div class="si">
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="32" fill="url(#sc24)"/>
+        <line x1="32" y1="37" x2="32" y2="27" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="18" y2="14" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="46" y2="14" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="18" cy="14" r="5.5" fill="white"/>
+        <circle cx="46" cy="14" r="5.5" fill="white"/>
+        <circle cx="32" cy="27" r="5" fill="white"/>
+        <circle cx="32" cy="27" r="2" fill="url(#sc24)"/>
+        <rect x="29.5" y="37" width="5" height="8" rx="2.5" fill="white"/>
+        <circle cx="22" cy="54" r="4" fill="white" opacity=".8"/>
+        <circle cx="32" cy="52" r="5" fill="#FCD34D"/>
+        <circle cx="42" cy="54" r="4" fill="white" opacity=".8"/>
+        <defs><linearGradient id="sc24" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+      </svg>
+      <div class="si-lbl">24px</div>
+    </div>
+    <!-- 32px -->
+    <div class="si">
+      <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="32" fill="url(#sc32)"/>
+        <line x1="32" y1="37" x2="32" y2="28" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="32" y1="28" x2="20" y2="19" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <line x1="32" y1="28" x2="44" y2="19" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <line x1="20" y1="19" x2="13" y2="11" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="20" y1="19" x2="27" y2="11" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="44" y1="19" x2="37" y2="11" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="44" y1="19" x2="51" y2="11" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="13" cy="11" r="4.5" fill="white"/>
+        <circle cx="27" cy="11" r="4.5" fill="white"/>
+        <circle cx="37" cy="11" r="4.5" fill="white"/>
+        <circle cx="51" cy="11" r="4.5" fill="white"/>
+        <circle cx="20" cy="19" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="44" cy="19" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="32" cy="28" r="5" fill="white"/>
+        <circle cx="32" cy="28" r="2" fill="url(#sc32)"/>
+        <rect x="29.5" y="37" width="5" height="8" rx="2.5" fill="white"/>
+        <circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="32" cy="52" r="4.8" fill="#FCD34D"/>
+        <circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <defs><linearGradient id="sc32" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+      </svg>
+      <div class="si-lbl">32px</div>
+    </div>
+    <!-- 48px full -->
+    <div class="si">
+      <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="32" fill="url(#sc48)"/>
+        <line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="15" cy="12" r="4" fill="white"/>
+        <circle cx="27" cy="12" r="4" fill="white"/>
+        <circle cx="37" cy="12" r="4" fill="white"/>
+        <circle cx="49" cy="12" r="4" fill="white"/>
+        <circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="32" cy="27" r="5.2" fill="white"/>
+        <circle cx="32" cy="27" r="2.2" fill="url(#sc48)"/>
+        <rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/>
+        <circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="32" cy="52" r="4.8" fill="#FCD34D"/>
+        <circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <defs><linearGradient id="sc48" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+      </svg>
+      <div class="si-lbl">48px</div>
+    </div>
+    <!-- 64px -->
+    <div class="si">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="32" fill="url(#sc64)"/>
+        <line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="15" cy="12" r="4" fill="white"/>
+        <circle cx="27" cy="12" r="4" fill="white"/>
+        <circle cx="37" cy="12" r="4" fill="white"/>
+        <circle cx="49" cy="12" r="4" fill="white"/>
+        <circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="32" cy="27" r="5.2" fill="white"/>
+        <circle cx="32" cy="27" r="2.2" fill="url(#sc64)"/>
+        <rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/>
+        <circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="32" cy="52" r="4.8" fill="#FCD34D"/>
+        <circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <defs><linearGradient id="sc64" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+      </svg>
+      <div class="si-lbl">64px</div>
+    </div>
+    <!-- 96px -->
+    <div class="si">
+      <svg width="96" height="96" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="32" fill="url(#sc96)"/>
+        <line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="15" cy="12" r="4" fill="white"/>
+        <circle cx="27" cy="12" r="4" fill="white"/>
+        <circle cx="37" cy="12" r="4" fill="white"/>
+        <circle cx="49" cy="12" r="4" fill="white"/>
+        <circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/>
+        <circle cx="32" cy="27" r="5.2" fill="white"/>
+        <circle cx="32" cy="27" r="2.2" fill="url(#sc96)"/>
+        <rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/>
+        <circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="32" cy="52" r="4.8" fill="#FCD34D"/>
+        <circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/>
+        <circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/>
+        <defs><linearGradient id="sc96" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+      </svg>
+      <div class="si-lbl">96px</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTION 02 — COLOR PALETTE -->
+<!-- ═══════════════════════════════════════ -->
+<div class="sec-block" id="s02">
+  <div class="sec-label">02 — Color Palette</div>
+
+  <!-- PRIMARY -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;letter-spacing:.2px">Primary — the brand core</div>
+  <div class="color-hero" style="margin-bottom:12px">
+    <div class="swatch">
+      <div class="swatch-fill tall" style="background:linear-gradient(135deg,#2563EB,#1D4ED8)">
+        <span class="swatch-tag">PRIMARY</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Brand Blue</div>
+        <div class="swatch-hex">#2563EB · blue-600</div>
+        <div class="swatch-use">CTAs, links, active states, the "Data" in the wordmark. The dominant action colour across all surfaces.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill tall" style="background:linear-gradient(135deg,#06B6D4,#0891B2)">
+        <span class="swatch-tag">ACCENT</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Cyan</div>
+        <div class="swatch-hex">#06B6D4 · cyan-500</div>
+        <div class="swatch-use">Gradient second stop, eyebrows, hover glows, code highlights.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill tall" style="background:linear-gradient(135deg,#2563EB 0%,#06B6D4 100%)">
+        <span class="swatch-tag">GRADIENT</span>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Brand Gradient</div>
+        <div class="swatch-hex">Blue → Cyan · 135°</div>
+        <div class="swatch-use">Logo mark, hero headers, featured cards. Never on body text.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVY + NEUTRALS -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;margin-top:20px;letter-spacing:.2px">Neutrals — structure and hierarchy</div>
+  <div class="color-row">
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#0F172A"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Navy</div>
+        <div class="swatch-hex">#0F172A · slate-900</div>
+        <div class="swatch-use">Primary text, dark backgrounds, nav.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#64748B"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Slate 500</div>
+        <div class="swatch-hex">#64748B</div>
+        <div class="swatch-use">Body text, descriptions, secondary labels.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#94A3B8"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Slate 400</div>
+        <div class="swatch-hex">#94A3B8</div>
+        <div class="swatch-use">Tertiary text, placeholders, "Skills" wordmark.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#E2E8F0"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Slate 200</div>
+        <div class="swatch-hex">#E2E8F0</div>
+        <div class="swatch-use">Borders, dividers, card outlines.</div>
+      </div>
+    </div>
+  </div>
+  <div class="color-row-3">
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#F1F5F9"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Slate 100</div>
+        <div class="swatch-hex">#F1F5F9</div>
+        <div class="swatch-use">Input backgrounds, zebra rows, hover fills.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Page Background</div>
+        <div class="swatch-hex">#F8FAFC</div>
+        <div class="swatch-use">Default page canvas. Slightly cooler than pure white.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill" style="background:white;border-bottom:1px solid #E2E8F0"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">White</div>
+        <div class="swatch-hex">#FFFFFF</div>
+        <div class="swatch-use">Cards, modals, inputs, panels raised above the page.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER AMBER -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;margin-top:20px;letter-spacing:.2px">Brand accent — teacher amber</div>
+  <div class="color-row-3">
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#FCD34D"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Teacher Amber</div>
+        <div class="swatch-hex">#FCD34D · amber-300</div>
+        <div class="swatch-use">Teacher dot in the mark. Instructor badges, "featured by expert" callouts. Use sparingly — one accent only.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#FEF9C3"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Amber Light</div>
+        <div class="swatch-hex">#FEF9C3 · amber-100</div>
+        <div class="swatch-use">Background tint for instructor callout panels and tip boxes.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-fill" style="background:#92400E"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Amber Dark</div>
+        <div class="swatch-hex">#92400E · amber-800</div>
+        <div class="swatch-use">Text on amber-light backgrounds only. Never on dark surfaces.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEMANTIC -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;margin-top:20px;letter-spacing:.2px">Semantic — status & feedback</div>
+  <div class="semantic-row">
+    <div class="sem">
+      <div class="sem-fill" style="background:#16A34A"></div>
+      <div class="sem-info"><div class="sem-name">Success</div><div class="sem-use">#16A34A · Completion, correct answers, locked sections</div></div>
+    </div>
+    <div class="sem">
+      <div class="sem-fill" style="background:#DC2626"></div>
+      <div class="sem-info"><div class="sem-name">Error</div><div class="sem-use">#DC2626 · Incorrect answers, destructive actions, alerts</div></div>
+    </div>
+    <div class="sem">
+      <div class="sem-fill" style="background:#D97706"></div>
+      <div class="sem-info"><div class="sem-name">Warning</div><div class="sem-use">#D97706 · Incomplete states, draft content, caution</div></div>
+    </div>
+    <div class="sem">
+      <div class="sem-fill" style="background:#2563EB"></div>
+      <div class="sem-info"><div class="sem-name">Info</div><div class="sem-use">#2563EB · Tips, hints, informational banners</div></div>
+    </div>
+  </div>
+
+  <!-- CONTRAST -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;margin-top:24px;letter-spacing:.2px">Contrast pairs — accessibility</div>
+  <div class="contrast-grid">
+    <div class="cb" style="background:#0F172A">
+      <div class="cb-label" style="color:rgba(255,255,255,.4)">Navy on White</div>
+      <div class="cb-pair" style="color:white">#0F172A / #FFF</div>
+      <div class="cb-ratio" style="color:rgba(255,255,255,.5)">18.1 : 1</div>
+      <span class="cb-badge pass">AAA ✓</span>
+    </div>
+    <div class="cb" style="background:#2563EB">
+      <div class="cb-label" style="color:rgba(255,255,255,.4)">White on Blue</div>
+      <div class="cb-pair" style="color:white">#FFF / #2563EB</div>
+      <div class="cb-ratio" style="color:rgba(255,255,255,.5)">4.7 : 1</div>
+      <span class="cb-badge pass">AA ✓</span>
+    </div>
+    <div class="cb" style="background:#F1F5F9;border:1.5px solid #E2E8F0">
+      <div class="cb-label" style="color:#94A3B8">Blue on Slate-100</div>
+      <div class="cb-pair" style="color:#2563EB">#2563EB / #F1F5F9</div>
+      <div class="cb-ratio" style="color:#94A3B8">4.6 : 1</div>
+      <span class="cb-badge pass">AA ✓</span>
+    </div>
+    <div class="cb" style="background:#FCD34D">
+      <div class="cb-label" style="color:rgba(0,0,0,.35)">Navy on Amber</div>
+      <div class="cb-pair" style="color:#0F172A">#0F172A / #FCD34D</div>
+      <div class="cb-ratio" style="color:rgba(0,0,0,.4)">9.8 : 1</div>
+      <span class="cb-badge pass">AAA ✓</span>
+    </div>
+    <div class="cb" style="background:#64748B">
+      <div class="cb-label" style="color:rgba(255,255,255,.4)">White on Slate-500</div>
+      <div class="cb-pair" style="color:white">#FFF / #64748B</div>
+      <div class="cb-ratio" style="color:rgba(255,255,255,.5)">3.9 : 1</div>
+      <span class="cb-badge fail">AA large only</span>
+    </div>
+    <div class="cb" style="background:#EFF6FF;border:1.5px solid #DBEAFE">
+      <div class="cb-label" style="color:#94A3B8">Navy on Blue-50</div>
+      <div class="cb-pair" style="color:#1D4ED8">#1D4ED8 / #EFF6FF</div>
+      <div class="cb-ratio" style="color:#94A3B8">6.2 : 1</div>
+      <span class="cb-badge pass">AA ✓</span>
+    </div>
+  </div>
+
+  <!-- USAGE RULES -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px;margin-top:24px;letter-spacing:.2px">Usage rules</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#2563EB"></div>
+      <div class="ur-text"><h5>Blue is for action, not decoration</h5><p>Reserve brand blue for interactive elements: buttons, links, active nav items. Don't use it for decorative borders or backgrounds behind body text.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#FCD34D"></div>
+      <div class="ur-text"><h5>Amber is the teacher's colour — use it once</h5><p>One amber element per screen maximum. It signals expertise and teaching authority. Overuse dilutes the meaning.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:linear-gradient(135deg,#2563EB,#06B6D4)"></div>
+      <div class="ur-text"><h5>Gradient belongs to the mark and heroes</h5><p>The blue→cyan gradient is reserved for the logo and full-width hero sections. Never apply it to buttons, text, or small UI components.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#94A3B8"></div>
+      <div class="ur-text"><h5>Never use Slate-400 for body text</h5><p>Slate-400 (#94A3B8) fails AA contrast on white. Use it only for decorative labels, icons, and the "Skills" wordmark segment — never for readable body copy.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SECTIONS 03–07 PLACEHOLDERS -->
+<!-- ═══════════════════════════════════════ -->
+<div class="sec-block" id="s03">
+  <div class="sec-label">03 — Typography</div>
+
+  <!-- Font stack banner -->
+  <div style="background:#0F172A;border-radius:14px;padding:24px 28px;margin-bottom:20px">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:14px">Font stack — 2 files total</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px">Display headings</div>
+        <div style="font-family:'Instrument Serif',serif;font-size:22px;color:white;letter-spacing:-.3px;margin-bottom:4px">Instrument Serif</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.4);margin-bottom:10px">Regular + Italic · 2 files · Google Fonts</div>
+        <div style="font-size:10px;background:rgba(37,99,235,.3);color:#93C5FD;padding:3px 10px;border-radius:6px;font-weight:700;display:inline-block">H1 &amp; Display only</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px">UI &amp; Body</div>
+        <div style="font-size:22px;color:white;font-weight:600;margin-bottom:4px">System sans-serif</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.4);margin-bottom:10px">0 files · Instant render · Native on every device</div>
+        <div style="font-size:10px;background:rgba(6,182,212,.2);color:#67E8F9;padding:3px 10px;border-radius:6px;font-weight:700;display:inline-block">All UI, body, labels</div>
+      </div>
+
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px">Code</div>
+        <div style="font-family:'DM Mono',monospace;font-size:20px;color:white;margin-bottom:4px">DM Mono</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.4);margin-bottom:10px">400 only · 1 file · Google Fonts</div>
+        <div style="font-size:10px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);padding:3px 10px;border-radius:6px;font-weight:700;display:inline-block">Code only — always</div>
+      </div>
+
+    </div>
+    <div style="margin-top:14px;padding:12px 16px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:12px;color:rgba(255,255,255,.5);line-height:1.6">
+      <span style="color:#6EE7B7;font-weight:700">Why system sans?</span> — Zero network requests, instant render on every device. Feels native on macOS, iOS, Windows, and Android. For a free platform that may serve learners on low-bandwidth connections, this is the right call. The brand personality lives in the serif display and the product's colour and layout — not in a custom UI font.
+    </div>
+  </div>
+
+  <!-- Typeface cards -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">The typefaces</div>
+  <div class="type-pair" style="margin-bottom:20px">
+
+    <!-- Instrument Serif -->
+    <div class="type-card">
+      <div class="type-card-header">
+        <div class="type-card-label">Display · Serif</div>
+        <div class="type-card-name">Instrument Serif</div>
+        <div class="type-card-sub">Google Fonts · 2 files · Regular + Italic only · H1 and Display only</div>
+      </div>
+      <div class="type-card-body">
+        <div class="type-specimen" style="font-family:'Instrument Serif',serif;font-size:32px;letter-spacing:-.5px">
+          Learn without limits.
+        </div>
+        <div class="type-specimen" style="font-family:'Instrument Serif',serif;font-style:italic;font-size:26px;color:var(--blue);letter-spacing:-.3px;margin-bottom:16px">
+          Data tells a story.
+        </div>
+        <div style="font-size:11.5px;color:var(--s5);line-height:1.6;padding:10px 12px;background:var(--s1);border-radius:8px">
+          <strong style="color:var(--navy)">No bold weight available.</strong> Regular + Italic only. This is a deliberate constraint — lean into the refined, editorial feel. Use italic selectively for one or two words of emotional emphasis in a headline.
+        </div>
+        <div class="type-weights" style="margin-top:12px">
+          <div class="tw">
+            <span style="font-family:'Instrument Serif',serif;font-size:15px;color:var(--navy)">Regular — The quick brown fox jumps</span>
+            <span class="tw-meta">400</span>
+          </div>
+          <div class="tw">
+            <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;color:var(--navy)">Italic — The quick brown fox jumps</span>
+            <span class="tw-meta">400 italic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- System sans -->
+    <div class="type-card">
+      <div class="type-card-header">
+        <div class="type-card-label">UI &amp; Body · System sans-serif</div>
+        <div class="type-card-name">-apple-system · Segoe UI · sans-serif</div>
+        <div class="type-card-sub">0 files loaded · Renders natively on every OS · All UI, all body, all labels</div>
+      </div>
+      <div class="type-card-body">
+        <div class="type-specimen" style="font-size:22px;font-weight:700;letter-spacing:-.5px">
+          LearnDataSkills
+        </div>
+        <div style="font-size:15px;color:var(--s5);line-height:1.75;margin-bottom:16px">
+          Free tech education for everyone — SQL, Python, data analysis, and more. Start today, no account needed.
+        </div>
+        <div class="type-weights">
+          <div class="tw">
+            <span style="font-weight:400;font-size:14px;color:var(--navy)">Regular — body text, descriptions, input values</span>
+            <span class="tw-meta">400</span>
+          </div>
+          <div class="tw">
+            <span style="font-weight:600;font-size:14px;color:var(--navy)">SemiBold — labels, badges, nav items</span>
+            <span class="tw-meta">600</span>
+          </div>
+          <div class="tw">
+            <span style="font-weight:700;font-size:14px;color:var(--navy)">Bold — H2, H3, buttons, wordmark</span>
+            <span class="tw-meta">700</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DM Mono -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Code typeface</div>
+  <div class="type-card" style="margin-bottom:20px">
+    <div class="type-card-header">
+      <div class="type-card-label">Monospace · Code</div>
+      <div class="type-card-name">DM Mono</div>
+      <div class="type-card-sub">Google Fonts · 1 file · 400 only — all code, variables, hex values, inline snippets</div>
+    </div>
+    <div class="type-card-body">
+      <div class="code-specimen">
+        <span class="cm"># Python — filtering a DataFrame</span><br>
+        <span class="kw">import</span> pandas <span class="kw">as</span> pd<br><br>
+        df = pd.read_csv(<span class="str">"learners.csv"</span>)<br>
+        result = df[df[<span class="str">"completed"</span>] == <span class="val">True</span>]<br>
+        <span class="kw">print</span>(result[<span class="str">"name"</span>].head(<span class="val">5</span>))
+      </div>
+      <div style="font-size:11.5px;color:var(--s5);padding:10px 12px;background:var(--s1);border-radius:8px">
+        One weight. One job. <strong style="color:var(--navy)">Never use DM Mono for anything other than code.</strong> Syntax colour: keywords <span style="color:#2563EB;font-weight:600">blue</span>, values <span style="color:#059669;font-weight:600">green</span>, strings <span style="color:#D97706;font-weight:600">amber</span>, comments <span style="color:#94A3B8;font-weight:600">slate italic</span>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Type scale -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Type scale — 6 steps</div>
+  <div class="scale-table">
+    <div class="st-row st-head-row">
+      <div class="st-head">Step</div>
+      <div class="st-head">Sample</div>
+      <div class="st-head">Spec · Usage</div>
+    </div>
+    <div class="st-row">
+      <div class="st-step">Display</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:36px;letter-spacing:-.8px;color:var(--navy);line-height:1.1">Learn freely.</div>
+      <div class="st-meta">Instrument Serif 400 · 36–48px · Hero H1, landing page only</div>
+    </div>
+    <div class="st-row">
+      <div class="st-step">H1</div>
+      <div style="font-family:'Instrument Serif',serif;font-size:28px;letter-spacing:-.5px;color:var(--navy);line-height:1.15">Python for Data Analysis</div>
+      <div class="st-meta">Instrument Serif 400 · 28px · Course titles, page headings</div>
+    </div>
+    <div class="st-row">
+      <div class="st-step">H2</div>
+      <div style="font-weight:700;font-size:20px;letter-spacing:-.35px;color:var(--navy)">Module 3 — DataFrames</div>
+      <div class="st-meta">System sans 700 · 20px · Section &amp; module headers</div>
+    </div>
+    <div class="st-row">
+      <div class="st-step">H3</div>
+      <div style="font-weight:700;font-size:17px;letter-spacing:-.25px;color:var(--navy)">Filtering with boolean indexing</div>
+      <div class="st-meta">System sans 700 · 17px · Lesson titles, card headers, UI section heads</div>
+    </div>
+    <div class="st-row" style="background:var(--blue-light)">
+      <div class="st-step">Body</div>
+      <div style="font-size:15px;color:var(--s5);line-height:1.75;max-width:480px">Once your DataFrame is loaded, boolean indexing lets you filter rows using conditions — the foundation of most real-world data work.</div>
+      <div class="st-meta">System sans 400 · <strong style="color:var(--navy)">15px min</strong> · 1.75lh · 68ch max-width. Never below 15px for lesson text.</div>
+    </div>
+    <div class="st-row">
+      <div class="st-step">Label</div>
+      <div style="font-weight:600;font-size:11px;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase">BEGINNER · 6 LESSONS · 42 MIN</div>
+      <div class="st-meta">System sans 600 · <strong style="color:var(--navy)">11px fixed</strong> · uppercase · ls 1.5px · Badges, tags, eyebrows, metadata</div>
+    </div>
+    <div class="st-row">
+      <div class="st-step">Code</div>
+      <div style="font-family:'DM Mono',monospace;font-size:13px;color:var(--navy)">df.groupby("course").agg("count")</div>
+      <div class="st-meta">DM Mono 400 · 13px · All code, inline and block</div>
+    </div>
+  </div>
+
+  <!-- Reading width -->
+  <div style="background:var(--blue-light);border:1.5px solid var(--blue-mid);border-radius:12px;padding:20px 24px;margin-bottom:20px;display:flex;gap:16px;align-items:flex-start">
+    <div style="font-size:22px;flex-shrink:0">↔</div>
+    <div>
+      <div style="font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-.25px;margin-bottom:5px">Reading width rule: 68ch maximum</div>
+      <div style="font-size:13px;color:var(--s5);line-height:1.65">Lesson body text must be capped at <strong style="color:var(--navy)">65–72 characters per line</strong> (<span style="font-family:'DM Mono',monospace;font-size:12px;background:white;padding:1px 6px;border-radius:4px;border:1px solid var(--blue-mid)">max-width: 68ch</span>). On wide screens, unconstrained paragraphs become unreadable rivers of text. Non-negotiable for dense technical content.</div>
+    </div>
+  </div>
+
+  <!-- Live pairing demo -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Pairing in context — lesson view</div>
+  <div class="pairing-demo">
+    <div class="pd-eyebrow">Module 3 · Python for Data</div>
+    <div class="pd-heading">Filtering data with <em>pandas</em></div>
+    <div class="pd-body" style="max-width:68ch">
+      Once you have your DataFrame loaded, selecting specific rows is one of the most powerful things you can do. This lesson walks through boolean indexing, <span class="pd-code">df.query()</span>, and chaining conditions — the patterns you'll use in every real project.
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div class="pd-cta">Start lesson →</div>
+      <div style="font-size:11px;color:var(--s4);font-weight:600;letter-spacing:1px;text-transform:uppercase">12 min · Beginner</div>
+    </div>
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--s1);display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+      <div><div style="font-size:10px;font-weight:700;color:var(--s4);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px">Heading</div><div style="font-size:11.5px;color:var(--navy);font-weight:600">Instrument Serif<br>28px / Regular</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--s4);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px">Body</div><div style="font-size:11.5px;color:var(--navy);font-weight:600">System sans 400<br>15px / 1.75lh / 68ch</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--s4);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px">Inline code</div><div style="font-size:11.5px;color:var(--navy);font-weight:600">DM Mono 400<br>13px</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:var(--s4);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px">Button / Label</div><div style="font-size:11.5px;color:var(--navy);font-weight:600">System sans 700<br>13px / System sans 600 11px</div></div>
+    </div>
+  </div>
+
+  <!-- Rules -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Typography rules</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#2563EB"></div>
+      <div class="ur-text"><h5>15px is the floor for reading text</h5><p>Lesson content, course descriptions, and any text learners read for more than a few seconds must be minimum 15px. This is a low-bandwidth, mobile-first audience — don't make them squint.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#06B6D4"></div>
+      <div class="ur-text"><h5>Serif is for display only — never UI</h5><p>Instrument Serif lives in H1 and Display headings only. Never in buttons, labels, navigation, body text, forms, or tooltips. The moment it appears in a UI element, the system breaks.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#FCD34D"></div>
+      <div class="ur-text"><h5>Labels are always 11px, uppercase, 600</h5><p>No exceptions. System sans 600, 11px, letter-spacing 1.5px, uppercase. Every badge, tag, eyebrow, and metadata string follows this pattern — it makes them instantly recognisable as labels.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#0F172A"></div>
+      <div class="ur-text"><h5>Never set code in anything but DM Mono</h5><p>All code — inline or block — uses DM Mono 400. If a learner sees monospace, they know it's executable. This signal must never be diluted by rendering code in the system font.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sec-block" id="s04">
+  <div class="sec-label">04 — Iconography</div>
+
+  <!-- Library banner -->
+  <div style="background:#0F172A;border-radius:14px;padding:22px 28px;margin-bottom:20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+    <div style="flex:1;min-width:200px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:8px">Icon library</div>
+      <div style="font-size:18px;font-weight:700;color:white;margin-bottom:4px">Heroicons</div>
+      <div style="font-size:12.5px;color:rgba(255,255,255,.4);line-height:1.6">By the Tailwind CSS team · MIT licence · 300+ icons · 24px grid · React, Vue, and SVG ready. <span style="color:rgba(255,255,255,.6)">heroicons.com</span></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 14px;font-size:11.5px;color:rgba(255,255,255,.6)">stroke-width: <span style="color:#93C5FD;font-family:'DM Mono',monospace">1.5</span></div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 14px;font-size:11.5px;color:rgba(255,255,255,.6)">default size: <span style="color:#93C5FD;font-family:'DM Mono',monospace">20px</span></div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 14px;font-size:11.5px;color:rgba(255,255,255,.6)">grid: <span style="color:#93C5FD;font-family:'DM Mono',monospace">24×24</span></div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:8px 14px;font-size:11.5px;color:rgba(255,255,255,.6)">anchor style: <span style="color:#93C5FD;font-family:'DM Mono',monospace">outline</span></div>
+    </div>
+  </div>
+
+  <!-- Why Heroicons -->
+  <div style="background:var(--blue-light);border:1.5px solid var(--blue-mid);border-radius:12px;padding:18px 22px;margin-bottom:20px;display:flex;gap:14px;align-items:flex-start">
+    <div style="font-size:20px;flex-shrink:0">✦</div>
+    <div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px">Why Heroicons over Lucide</div>
+      <div style="font-size:13px;color:var(--s5);line-height:1.65">Heroicons' outline strokes have better terminal shapes and more considered optical sizing at 20px — the size your learners will see most. Built by the Tailwind team, so if the product ever adopts Tailwind CSS, icon integration is zero friction. Slightly smaller library (300+ vs 1000+) but every icon that exists is well-drawn and production-tested.</div>
+    </div>
+  </div>
+
+  <!-- Style system -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Style system — Outline anchor · Solid for status</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+
+    <!-- Outline -->
+    <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:12px">Outline — UI, navigation, actions</div>
+      <div style="display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end">
+        <!-- Heroicons outline SVGs -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">home</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">course</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">search</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">code</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">progress</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">profile</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">settings</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">upload</span>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--s5);line-height:1.6;padding:10px 12px;background:var(--s1);border-radius:8px">Outline icons inherit the colour of surrounding text. Active nav state switches to <span style="color:var(--blue);font-weight:600">brand blue</span>. Never apply a fixed colour to outline icons in UI context.</div>
+    </div>
+
+    <!-- Solid -->
+    <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Solid — status, feedback, emphasis</div>
+      <div style="display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap;align-items:flex-end">
+        <!-- Success -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#16A34A" width="24" height="24"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">success</span>
+        </div>
+        <!-- Error -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#DC2626" width="24" height="24"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z" clip-rule="evenodd"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">error</span>
+        </div>
+        <!-- Warning -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#D97706" width="24" height="24"><path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">warning</span>
+        </div>
+        <!-- Info -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2563EB" width="24" height="24"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">info</span>
+        </div>
+        <!-- Star/achievement -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FCD34D" width="24" height="24"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">achievement</span>
+        </div>
+        <!-- Shield/certified -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2563EB" width="24" height="24"><path fill-rule="evenodd" d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">certified</span>
+        </div>
+        <!-- Play -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0F172A" width="24" height="24"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm14.024-.983a1.125 1.125 0 0 1 0 1.966l-5.603 3.113A1.125 1.125 0 0 1 9 15.113V8.887c0-.857.921-1.4 1.671-.983l5.603 3.113Z" clip-rule="evenodd"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">play</span>
+        </div>
+        <!-- Bookmark saved -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2563EB" width="24" height="24"><path fill-rule="evenodd" d="M6.32 2.577a49.255 49.255 0 0 1 11.36 0c1.497.174 2.57 1.46 2.57 2.93V21a.75.75 0 0 1-1.085.67L12 18.089l-7.165 3.583A.75.75 0 0 1 3.75 21V5.507c0-1.47 1.073-2.756 2.57-2.93Z" clip-rule="evenodd"/></svg>
+          <span style="font-size:9px;color:var(--s4);font-weight:600">saved</span>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--s5);line-height:1.6;padding:10px 12px;background:var(--s1);border-radius:8px">Solid icons always carry their semantic colour. Never grey them out, never recolour. The amber star and blue shield are brand-specific — treat them as owned marks.</div>
+    </div>
+  </div>
+
+  <!-- Size system -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Size system</div>
+  <div style="background:white;border:1.5px solid var(--s2);border-radius:14px;overflow:hidden;margin-bottom:20px">
+    <div style="display:grid;grid-template-columns:90px 70px 1fr 60px;padding:9px 22px;background:var(--s1);gap:16px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">Token</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">Size</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">Usage</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">Sample</div>
+    </div>
+    <div style="display:grid;grid-template-columns:90px 70px 1fr 60px;padding:13px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:center">
+      <div style="font-size:11px;font-weight:700;color:var(--blue);font-family:'DM Mono',monospace">icon-xs</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s5)">12px</div>
+      <div style="font-size:12px;color:var(--s5)">Inline within label chips and tight badge context only</div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#64748B" width="12" height="12"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+    </div>
+    <div style="display:grid;grid-template-columns:90px 70px 1fr 60px;padding:13px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:center">
+      <div style="font-size:11px;font-weight:700;color:var(--blue);font-family:'DM Mono',monospace">icon-sm</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s5)">16px</div>
+      <div style="font-size:12px;color:var(--s5)">Buttons, form inputs, compact nav items</div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#64748B" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+    </div>
+    <div style="display:grid;grid-template-columns:90px 70px 1fr 60px;padding:13px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:center;background:var(--blue-light)">
+      <div style="font-size:11px;font-weight:700;color:var(--blue);font-family:'DM Mono',monospace">icon-md ✦</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--blue)">20px</div>
+      <div style="font-size:12px;color:var(--s5)"><strong style="color:var(--navy)">Default.</strong> Nav, cards, sidebars, menus, all standard UI</div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#2563EB" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+    </div>
+    <div style="display:grid;grid-template-columns:90px 70px 1fr 60px;padding:13px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:center">
+      <div style="font-size:11px;font-weight:700;color:var(--blue);font-family:'DM Mono',monospace">icon-lg</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s5)">24px</div>
+      <div style="font-size:12px;color:var(--s5)">Feature callouts, empty states, onboarding steps</div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#64748B" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+    </div>
+    <div style="display:grid;grid-template-columns:90px 70px 1fr 60px;padding:13px 22px;gap:16px;align-items:center">
+      <div style="font-size:11px;font-weight:700;color:var(--blue);font-family:'DM Mono',monospace">icon-xl</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s5)">32px+</div>
+      <div style="font-size:12px;color:var(--s5)">Hero sections and illustration-weight only. Use sparingly.</div>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#64748B" width="32" height="32"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+    </div>
+  </div>
+
+  <!-- Core icon set -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Core set — tech skills context</div>
+  <div style="background:white;border:1.5px solid var(--s2);border-radius:14px;padding:22px 24px;margin-bottom:20px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Learning</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg><span style="font-size:12px;color:var(--s5)">Course</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z"/></svg><span style="font-size:12px;color:var(--s5)">Video lesson</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg><span style="font-size:12px;color:var(--s5)">Exercise / quiz</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.042 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z"/></svg><span style="font-size:12px;color:var(--s5)">Certificate</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Tech / Code</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg><span style="font-size:12px;color:var(--s5)">Code / syntax</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg><span style="font-size:12px;color:var(--s5)">Database / SQL</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg><span style="font-size:12px;color:var(--s5)">Data / analytics</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"/></svg><span style="font-size:12px;color:var(--s5)">Terminal / IDE</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Progress</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><span style="font-size:12px;color:var(--s5)">Duration / time</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg><span style="font-size:12px;color:var(--s5)">Achievement</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></svg><span style="font-size:12px;color:var(--s5)">Streak / activity</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><span style="font-size:12px;color:var(--s5)">Completed</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">UI / Actions</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg><span style="font-size:12px;color:var(--s5)">Profile</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg><span style="font-size:12px;color:var(--s5)">Search</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg><span style="font-size:12px;color:var(--s5)">Download</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#0F172A" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z"/></svg><span style="font-size:12px;color:var(--s5)">Share</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Icon rules</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="usage-rule"><div class="ur-dot" style="background:#2563EB"></div><div class="ur-text"><h5>Label every non-universal icon</h5><p>Only search, close, and play can stand alone. Every other icon needs a visible text label within 8px — especially in a learning context where clarity beats cleverness.</p></div></div>
+    <div class="usage-rule"><div class="ur-dot" style="background:#06B6D4"></div><div class="ur-text"><h5>Outline inherits colour · Solid is always semantic</h5><p>Outline icons take the colour of surrounding text. Active state turns blue. Solid status icons always use their assigned semantic colour — never grey out a success icon.</p></div></div>
+    <div class="usage-rule"><div class="ur-dot" style="background:#FCD34D"></div><div class="ur-text"><h5>20px default — don't go smaller in standard UI</h5><p>16px only inside buttons or tight inputs. 12px only inside label chips. Below 12px an icon is decoration, not communication — remove it entirely.</p></div></div>
+    <div class="usage-rule"><div class="ur-dot" style="background:#0F172A"></div><div class="ur-text"><h5>Never modify Heroicons paths</h5><p>Don't stretch, distort, or restyle individual paths. If Heroicons doesn't have what you need, file a request or draw a custom SVG that strictly matches the 24px grid and 1.5px stroke spec.</p></div></div>
+  </div>
+
+</div>
+
+  <!-- Style decision -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Style system — Mixed (outline + filled)</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+    <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:10px">Outline — UI & navigation</div>
+      <div style="display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap">
+        
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">home</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">course</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">search</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">profile</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">settings</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">code</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">download</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">progress</span>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--s5);line-height:1.6">Used for: nav items, action buttons, form fields, toggles, menus, and any interactive element alongside text. Stroke 1.5px, colour inherits from context.</div>
+    </div>
+
+    <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:10px">Filled — status & feedback</div>
+      <div style="display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#16A34A"/><path d="m9 12 2 2 4-4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">success</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#DC2626"/><path d="M12 8v4m0 4h.01" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">error</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" fill="#D97706"/><path d="M12 9v4m0 4h.01" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">warning</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#2563EB"/><path d="M12 8h.01M12 12v4" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">info</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#FCD34D"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">achievement</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#2563EB"/><path d="m9 12 2 2 4-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">certified</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#0F172A"/><polygon points="10 8 16 12 10 16 10 8" fill="white"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">play</span>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="#DC2626"/></svg>
+          <span style="font-size:9.5px;color:var(--s4);font-weight:600">saved</span>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--s5);line-height:1.6">Used for: status indicators, completion states, alerts, badges, achievements, and media controls. Always coloured — never grey.</div>
+    </div>
+  </div>
+
+  <!-- Size system -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Size system</div>
+  <div style="background:white;border:1.5px solid var(--s2);border-radius:14px;overflow:hidden;margin-bottom:20px">
+    <div style="display:grid;grid-template-columns:80px 80px 1fr 1fr;padding:9px 22px;background:var(--s1);gap:16px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">Size</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">px</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">Usage</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">Sample</div>
+    </div>
+    <!-- xs -->
+    <div style="display:grid;grid-template-columns:80px 80px 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:center">
+      <div style="font-size:11px;font-weight:700;color:var(--blue)">xs</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s5)">12px</div>
+      <div style="font-size:12px;color:var(--s5)">Inline within label text, tight badge context</div>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </div>
+    <!-- sm -->
+    <div style="display:grid;grid-template-columns:80px 80px 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:center">
+      <div style="font-size:11px;font-weight:700;color:var(--blue)">sm</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s5)">16px</div>
+      <div style="font-size:12px;color:var(--s5)">Buttons, form inputs, compact nav items</div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </div>
+    <!-- md — default -->
+    <div style="display:grid;grid-template-columns:80px 80px 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:center;background:var(--blue-light)">
+      <div style="font-size:11px;font-weight:700;color:var(--blue)">md ✦ default</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--blue)">20px</div>
+      <div style="font-size:12px;color:var(--s5)">Standard UI — nav, cards, sidebars, menus</div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </div>
+    <!-- lg -->
+    <div style="display:grid;grid-template-columns:80px 80px 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:center">
+      <div style="font-size:11px;font-weight:700;color:var(--blue)">lg</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s5)">24px</div>
+      <div style="font-size:12px;color:var(--s5)">Feature callouts, empty states, onboarding</div>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </div>
+    <!-- xl -->
+    <div style="display:grid;grid-template-columns:80px 80px 1fr 1fr;padding:14px 22px;gap:16px;align-items:center">
+      <div style="font-size:11px;font-weight:700;color:var(--blue)">xl</div>
+      <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--s5)">32px+</div>
+      <div style="font-size:12px;color:var(--s5)">Hero sections, illustration-weight icons only</div>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </div>
+  </div>
+
+  <!-- Tech-specific icon set -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Core icon set — tech skills context</div>
+  <div style="background:white;border:1.5px solid var(--s2);border-radius:14px;padding:22px 24px;margin-bottom:20px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0">
+
+      <!-- Col 1 -->
+      <div style="padding-right:20px;border-right:1px solid var(--s1)">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Learning</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Course / module</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Video lesson</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Exercise / quiz</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Certificate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2 -->
+      <div style="padding:0 20px;border-right:1px solid var(--s1)">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Tech / Code</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Code / syntax</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Database / SQL</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Data / analytics</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Terminal / IDE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 3 -->
+      <div style="padding:0 20px;border-right:1px solid var(--s1)">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Progress</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Time / duration</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Achievement</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Streak / activity</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 4 -->
+      <div style="padding-left:20px">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">UI / Actions</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Profile / user</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Search</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Download / export</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            <span style="font-size:12px;color:var(--s5)">Share / submit</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Rules -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Icon rules</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#2563EB"></div>
+      <div class="ur-text"><h5>Never use icons alone without a label nearby</h5><p>Except for universally understood symbols (search, close, play). Every novel icon needs a visible text label within 8px — especially in a learning context where clarity beats cleverness.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#06B6D4"></div>
+      <div class="ur-text"><h5>Outline inherits colour, filled is always coloured</h5><p>Outline icons take the colour of their surrounding text. Filled status icons always use their semantic colour — never grey out a success icon, never recolour an error icon blue.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#FCD34D"></div>
+      <div class="ur-text"><h5>20px is the default — don't go smaller in UI</h5><p>At 16px, Lucide icons are only used inside buttons or tight input contexts. At 12px (xs) only inside label chips. Below 12px icons become decoration, not communication.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:#0F172A"></div>
+      <div class="ur-text"><h5>Never modify Lucide paths</h5><p>Don't stretch, distort, or restyle individual icon paths. If Lucide doesn't have the icon you need, request it from the library or use a custom SVG that strictly matches the 24px grid and 1.5px stroke spec.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sec-block" id="s05">
+  <div class="sec-label">05 — Voice & Tone</div>
+
+  <!-- Character banner -->
+  <div style="background:#0F172A;border-radius:14px;padding:24px 28px;margin-bottom:20px">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Brand character</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px">
+        <div style="font-size:18px;margin-bottom:8px">🧭</div>
+        <div style="font-size:13px;font-weight:700;color:white;margin-bottom:4px">Direct</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.55">Say what you mean. No preamble, no hedging, no throat-clearing before the point.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px">
+        <div style="font-size:18px;margin-bottom:8px">🤝</div>
+        <div style="font-size:13px;font-weight:700;color:white;margin-bottom:4px">Warm</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.55">A knowledgeable friend, not a textbook. We're on the learner's side — always.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px">
+        <div style="font-size:18px;margin-bottom:8px">🎯</div>
+        <div style="font-size:13px;font-weight:700;color:white;margin-bottom:4px">Specific</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.55">Name the line number, the function, the count. Vague praise is noise. Specific feedback lands.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px">
+        <div style="font-size:18px;margin-bottom:8px">🚪</div>
+        <div style="font-size:13px;font-weight:700;color:white;margin-bottom:4px">Open</div>
+        <div style="font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.55">No assumed knowledge. No gatekeeping. Anyone who wants to learn belongs here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tone principles table -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Tone principles</div>
+  <div style="background:white;border:1.5px solid var(--s2);border-radius:14px;overflow:hidden;margin-bottom:20px">
+    <div style="display:grid;grid-template-columns:110px 1fr 1fr;padding:9px 22px;background:var(--s1);gap:16px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">Principle</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">We sound like</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--s4)">We never sound like</div>
+    </div>
+    <div style="display:grid;grid-template-columns:110px 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:start">
+      <div style="font-size:12px;font-weight:700;color:var(--blue)">Direct</div>
+      <div style="font-size:15px;color:var(--s5);line-height:1.65">"Run this query. It returns every row where the value exceeds 100."</div>
+      <div style="font-size:15px;color:#B91C1C;line-height:1.65;font-style:italic">"It might be worth considering that you could potentially try running this query…"</div>
+    </div>
+    <div style="display:grid;grid-template-columns:110px 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:start;background:var(--s1)">
+      <div style="font-size:12px;font-weight:700;color:var(--blue)">Warm</div>
+      <div style="font-size:15px;color:var(--s5);line-height:1.65">"That's a tricky concept. Here's a way to think about it that usually clicks."</div>
+      <div style="font-size:15px;color:#B91C1C;line-height:1.65;font-style:italic">"As any competent analyst knows, window functions are simply a matter of…"</div>
+    </div>
+    <div style="display:grid;grid-template-columns:110px 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:start">
+      <div style="font-size:12px;font-weight:700;color:var(--blue)">Specific</div>
+      <div style="font-size:15px;color:var(--s5);line-height:1.65">"Your query returned 847 rows in 0.002s. Every filter applied correctly."</div>
+      <div style="font-size:15px;color:#B91C1C;line-height:1.65;font-style:italic">"Great job! You're making amazing progress on your data journey!"</div>
+    </div>
+    <div style="display:grid;grid-template-columns:110px 1fr 1fr;padding:14px 22px;border-bottom:1px solid var(--s1);gap:16px;align-items:start;background:var(--s1)">
+      <div style="font-size:12px;font-weight:700;color:var(--blue)">Respectful</div>
+      <div style="font-size:15px;color:var(--s5);line-height:1.65">"This lesson assumes you know what a SELECT statement does."</div>
+      <div style="font-size:15px;color:#B91C1C;line-height:1.65;font-style:italic">"Even beginners can simply follow along — this is really easy!"</div>
+    </div>
+    <div style="display:grid;grid-template-columns:110px 1fr 1fr;padding:14px 22px;gap:16px;align-items:start">
+      <div style="font-size:12px;font-weight:700;color:var(--blue)">Actionable</div>
+      <div style="font-size:15px;color:var(--s5);line-height:1.65">"Line 4 is missing a closing bracket. Add <code style="font-family:'DM Mono',monospace;font-size:11px;background:var(--s1);padding:1px 5px;border-radius:3px">)</code> after the last argument."</div>
+      <div style="font-size:15px;color:#B91C1C;line-height:1.65;font-style:italic">"An error occurred. Please try again."</div>
+    </div>
+  </div>
+
+  <!-- Banned words -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Banned words & phrases</div>
+  <div style="background:white;border:1.5px solid var(--s2);border-radius:14px;padding:20px 24px;margin-bottom:20px">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#B91C1C;margin-bottom:8px">Condescending</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">simply</span><span style="font-size:11px;color:var(--s5)">implies it's obvious</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">just</span><span style="font-size:11px;color:var(--s5)">minimises the task</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">obviously</span><span style="font-size:11px;color:var(--s5)">shames if they don't know</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">easy / basic</span><span style="font-size:11px;color:var(--s5)">nothing is easy to everyone</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#B91C1C;margin-bottom:8px">Corporate filler</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">leverage</span><span style="font-size:11px;color:var(--s5)">use "use"</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">synergy</span><span style="font-size:11px;color:var(--s5)">we're a learning platform</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">world-class</span><span style="font-size:11px;color:var(--s5)">let work speak for itself</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">unlock potential</span><span style="font-size:11px;color:var(--s5)">meaningless, overused</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#B91C1C;margin-bottom:8px">Hollow praise</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">Great job!</span><span style="font-size:11px;color:var(--s5)">say what they did well</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">Amazing work!</span><span style="font-size:11px;color:var(--s5)">empty without specifics</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">learning journey</span><span style="font-size:11px;color:var(--s5)">overused, feels fake</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:#B91C1C;font-weight:700">✗</span><span style="font-family:'DM Mono',monospace;font-size:11.5px;color:var(--navy);background:#FFF1F2;padding:2px 8px;border-radius:4px">keep it up!</span><span style="font-size:11px;color:var(--s5)">say what to do next instead</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--navy);line-height:1.65">
+      <strong>The test:</strong> Read it back aloud. If it sounds like a chatbot or a SaaS onboarding email, rewrite it. If it sounds like a person who knows their stuff and genuinely wants you to succeed — ship it.
+    </div>
+  </div>
+
+  <!-- Writing in context -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Writing in context</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+
+    <!-- Error messages -->
+    <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Error messages</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:12px">
+          <div style="font-size:10px;font-weight:700;color:#15803D;margin-bottom:4px">✓ DO</div>
+          <div style="font-size:15px;color:#166534;line-height:1.65">Line 4 is missing a closing parenthesis. Add <code style="font-family:'DM Mono',monospace;background:white;padding:1px 4px;border-radius:3px;border:1px solid #BBF7D0">)</code> after the last argument and run again.</div>
+        </div>
+        <div style="background:#FFF1F2;border:1px solid #FECACA;border-radius:8px;padding:12px">
+          <div style="font-size:10px;font-weight:700;color:#B91C1C;margin-bottom:4px">✗ DON'T</div>
+          <div style="font-size:15px;color:#991B1B;line-height:1.65;font-style:italic">An error occurred. Please check your input and try again.</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--s5);line-height:1.55">Errors are a teaching moment. Name what went wrong, where, and exactly how to fix it.</div>
+    </div>
+
+    <!-- Lesson intros -->
+    <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Lesson intros</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:12px">
+          <div style="font-size:10px;font-weight:700;color:#15803D;margin-bottom:4px">✓ DO</div>
+          <div style="font-size:15px;color:#166534;line-height:1.65">Window functions let you calculate across rows without collapsing them into groups. That distinction is everything — and this lesson makes it concrete.</div>
+        </div>
+        <div style="background:#FFF1F2;border:1px solid #FECACA;border-radius:8px;padding:12px">
+          <div style="font-size:10px;font-weight:700;color:#B91C1C;margin-bottom:4px">✗ DON'T</div>
+          <div style="font-size:15px;color:#991B1B;line-height:1.65;font-style:italic">In this exciting lesson, we'll leverage powerful SQL window functions to unlock your full analytical potential!</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--s5);line-height:1.55">Start with what the learner will be able to do. Then explain why it matters.</div>
+    </div>
+
+    <!-- Completion messages -->
+    <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Completion messages</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:12px">
+          <div style="font-size:10px;font-weight:700;color:#15803D;margin-bottom:4px">✓ DO</div>
+          <div style="font-size:15px;color:#166534;line-height:1.65">Your query returned 847 rows in 0.002s. Every filter applied correctly. That's the whole dataset, cleaned and shaped in 6 lines.</div>
+        </div>
+        <div style="background:#FFF1F2;border:1px solid #FECACA;border-radius:8px;padding:12px">
+          <div style="font-size:10px;font-weight:700;color:#B91C1C;margin-bottom:4px">✗ DON'T</div>
+          <div style="font-size:15px;color:#991B1B;line-height:1.65;font-style:italic">Great job! You've completed this lesson. Keep up the amazing work on your learning journey!</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--s5);line-height:1.55">Celebrate with specifics. Tell them what they just did, not that they did "great".</div>
+    </div>
+
+    <!-- Difficulty hints -->
+    <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;padding:20px 22px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:12px">Difficulty & prerequisites</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:12px">
+          <div style="font-size:10px;font-weight:700;color:#15803D;margin-bottom:4px">✓ DO</div>
+          <div style="font-size:15px;color:#166534;line-height:1.65">This lesson assumes you can write a basic SELECT statement. If you can't yet, start with Module 1 — it takes 20 minutes.</div>
+        </div>
+        <div style="background:#FFF1F2;border:1px solid #FECACA;border-radius:8px;padding:12px">
+          <div style="font-size:10px;font-weight:700;color:#B91C1C;margin-bottom:4px">✗ DON'T</div>
+          <div style="font-size:15px;color:#991B1B;line-height:1.65;font-style:italic">Even total beginners can easily follow along — this is a super approachable intro for anyone!</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:11.5px;color:var(--s5);line-height:1.55">Respect people's time. State what they need to know, and point them to the right place if they don't.</div>
+    </div>
+
+  </div>
+
+  <!-- Contractions & punctuation -->
+  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:10px">Grammar & mechanics</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:var(--blue)"></div>
+      <div class="ur-text"><h5>Use contractions naturally</h5><p>"You'll learn" not "You will learn." "It's free" not "It is free." Stiff formal writing creates distance — we want proximity.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:var(--cyan)"></div>
+      <div class="ur-text"><h5>Second person, always</h5><p>"You can filter rows" not "Users can filter rows." We talk to the person in front of us, not about them.</p></div>
+    </div>
+    <div class="usage-rule">
+      <div class="ur-dot" style="background:var(--amber)"></div>
+      <div class="ur-text"><h5>Active over passive</h5><p>"This query deletes the row" not "The row will be deleted by this query." Active voice is direct, owns the action, and reads faster.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="sec-block" id="s06">
+  <div class="sec-label">06 — UI Components</div>
+
+  <!-- ── BUTTONS ── -->
+  <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;letter-spacing:-.1px">Buttons</div>
+
+  <div class="comp-label">Variants</div>
+  <div class="comp-row">
+    <button class="btn btn-primary btn-md">Start learning</button>
+    <button class="btn btn-secondary btn-md">Browse courses</button>
+    <button class="btn btn-ghost btn-md">Learn more</button>
+    <button class="btn btn-danger btn-md">Delete progress</button>
+    <button class="btn btn-primary btn-md btn-disabled" disabled>Unavailable</button>
+  </div>
+
+  <div class="comp-label">Sizes</div>
+  <div class="comp-row" style="align-items:flex-end">
+    <button class="btn btn-primary btn-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="18" height="18"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm14.024-.983a1.125 1.125 0 0 1 0 1.966l-5.603 3.113A1.125 1.125 0 0 1 9 15.113V8.887c0-.857.921-1.4 1.671-.983l5.603 3.113Z" clip-rule="evenodd"/></svg>
+      Start lesson — lg
+    </button>
+    <button class="btn btn-primary btn-md">Enrol — md</button>
+    <button class="btn btn-primary btn-sm">Save — sm</button>
+  </div>
+
+  <div class="comp-spec">
+    <strong>Button anatomy:</strong> System sans 700 · border-radius <code>8px</code> · gap between icon and label <code>7px</code> · icon size <code>16px</code> for md, <code>18px</code> for lg · min-width none — size is driven by content + padding only.<br><br>
+    <strong>Primary</strong> — one per screen section maximum. CTAs: "Start lesson", "Enrol", "Continue". <strong>Secondary</strong> — supporting actions alongside primary. <strong>Ghost</strong> — lowest emphasis, inline or in nav. <strong>Danger</strong> — destructive actions only, always with a confirmation step.
+  </div>
+
+  <!-- ── INPUTS ── -->
+  <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;margin-top:28px;letter-spacing:-.1px">Inputs</div>
+
+  <div class="comp-two">
+    <div class="comp-row" style="flex-direction:column;align-items:stretch;gap:14px">
+      <div class="inp-wrap">
+        <div class="inp-label">Email address</div>
+        <div class="inp-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#94A3B8" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          <input class="inp" type="text" placeholder="you@example.com" style="width:100%">
+        </div>
+        <div class="inp-hint">We'll send your login link here</div>
+      </div>
+      <div class="inp-wrap">
+        <div class="inp-label">Search courses</div>
+        <div class="inp-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#94A3B8" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+          <input class="inp" type="text" placeholder="SQL, Python, pandas…" style="width:100%">
+        </div>
+      </div>
+    </div>
+    <div class="comp-row" style="flex-direction:column;align-items:stretch;gap:14px">
+      <div class="inp-wrap">
+        <div class="inp-label">Username <span style="color:#DC2626">*</span></div>
+        <input class="inp inp-error" type="text" value="john doe" style="width:100%">
+        <div class="inp-err">Username can't contain spaces</div>
+      </div>
+      <div class="inp-wrap">
+        <div class="inp-label">New password</div>
+        <input class="inp inp-success" type="password" value="••••••••••" style="width:100%">
+        <div class="inp-hint" style="color:#16A34A">✓ Strong password</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="comp-spec">
+    <strong>Input anatomy:</strong> System sans 400 · <code>13.5px</code> · border-radius <code>8px</code> · border <code>1.5px solid #E2E8F0</code> · focus ring <code>3px rgba(37,99,235,.12)</code> · label System sans 700 <code>11px</code> · hint & error System sans 400 <code>11px</code>.<br><br>
+    <strong>States:</strong> Default → Focus (blue border + ring) → Success (green border) → Error (red border + red ring + error message below). Never rely on colour alone — always pair with a message or icon.
+  </div>
+
+  <!-- ── BADGES ── -->
+  <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;margin-top:28px;letter-spacing:-.1px">Badges</div>
+
+  <div class="comp-row" style="gap:10px">
+    <span class="badge badge-blue">In Progress</span>
+    <span class="badge badge-green badge-dot">Completed</span>
+    <span class="badge badge-amber">Instructor pick</span>
+    <span class="badge badge-red">Overdue</span>
+    <span class="badge badge-slate">Beginner</span>
+    <span class="badge badge-navy">New</span>
+    <span class="badge badge-blue badge-dot">Live session</span>
+    <span class="badge badge-green">Free</span>
+    <span class="badge badge-amber badge-dot">Expert</span>
+  </div>
+
+  <div class="comp-spec">
+    <strong>Badge anatomy:</strong> System sans 700 · <code>11px</code> · uppercase · letter-spacing <code>0.8px</code> · border-radius <code>20px</code> · padding <code>3px 10px</code>. The dot variant (<code>badge-dot</code>) prepends a 6px circle in currentColor — used for live and active states. Never use more than 2 badges on a single card.
+  </div>
+
+  <!-- ── CARDS ── -->
+  <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;margin-top:28px;letter-spacing:-.1px">Cards</div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:10px">
+
+    <!-- Course card -->
+    <div class="card-comp">
+      <div class="card-img">
+        <div class="card-tag"><span class="badge badge-amber">Instructor pick</span></div>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="rgba(255,255,255,.4)" width="36" height="36"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+      </div>
+      <div class="card-body-comp">
+        <div class="card-meta">
+          <span class="badge badge-slate">Python</span>
+          <span style="font-size:11px;color:var(--s4);font-weight:600;letter-spacing:.5px;text-transform:uppercase">6 lessons</span>
+        </div>
+        <div class="card-title">Data wrangling with pandas</div>
+        <div class="card-desc">Filter, group, and reshape DataFrames to answer real questions from messy datasets.</div>
+        <div class="prog-bar" style="margin-bottom:6px"><div class="prog-fill" style="width:60%"></div></div>
+        <div style="font-size:11px;color:var(--s4);margin-bottom:12px">60% complete</div>
+        <div class="card-footer">
+          <div class="card-author">
+            <div class="card-avatar">SR</div>
+            <span>Sara R.</span>
+          </div>
+          <button class="btn btn-primary btn-sm">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson card — locked -->
+    <div class="card-comp" style="opacity:.8">
+      <div class="card-img" style="background:linear-gradient(135deg,#1e3a5f,#0e4a6e)">
+        <div class="card-tag"><span class="badge badge-slate">SQL</span></div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="rgba(255,255,255,.3)" width="36" height="36"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd"/></svg>
+      </div>
+      <div class="card-body-comp">
+        <div class="card-meta">
+          <span class="badge badge-slate">Intermediate</span>
+          <span style="font-size:11px;color:var(--s4);font-weight:600;letter-spacing:.5px;text-transform:uppercase">12 min</span>
+        </div>
+        <div class="card-title">Window functions in SQL</div>
+        <div class="card-desc">RANK, ROW_NUMBER, and LAG — the functions data analysts use every day.</div>
+        <div class="card-footer" style="margin-top:12px">
+          <div class="card-author">
+            <div class="card-avatar" style="background:linear-gradient(135deg,#0891b2,#0e7490)">MK</div>
+            <span>Mo K.</span>
+          </div>
+          <button class="btn btn-secondary btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#0F172A" width="12" height="12"><path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z" clip-rule="evenodd"/></svg>
+            Locked
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievement card -->
+    <div class="card-comp" style="border-color:#FDE68A;background:linear-gradient(160deg,#FFFBEB,white)">
+      <div class="card-body-comp" style="padding:22px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FCD34D" width="36" height="36"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/></svg>
+          <div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#92400E;margin-bottom:2px">Achievement unlocked</div>
+            <div style="font-size:16px;font-weight:700;color:var(--navy);letter-spacing:-.2px">First Query Run</div>
+          </div>
+        </div>
+        <div class="card-desc" style="margin-bottom:14px">You wrote and executed your first SQL query. The hardest step is always the first one.</div>
+        <button class="btn btn-sm" style="background:#FCD34D;color:#0F172A;border:none;font-weight:700">Share achievement</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="comp-spec">
+    <strong>Card anatomy:</strong> background <code>white</code> · border <code>1.5px solid #E2E8F0</code> · border-radius <code>14px</code> · hover: <code>translateY(-2px)</code> + shadow. Cards always have a clear primary action (one button). Progress bar uses the brand gradient. Achievement cards use amber border + tint — one per page maximum.
+  </div>
+
+  <!-- ── ALERTS ── -->
+  <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;margin-top:28px;letter-spacing:-.1px">Alerts</div>
+
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:10px">
+
+    <div class="alert alert-info">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#2563EB" width="20" height="20" style="flex-shrink:0;margin-top:1px"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg>
+      <div><div class="alert-title">Next live session starts in 2 hours</div><div class="alert-body">Join the SQL office hours with Mo — bring your questions and a dataset you're stuck on.</div></div>
+    </div>
+
+    <div class="alert alert-success">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#16A34A" width="20" height="20" style="flex-shrink:0;margin-top:1px"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z" clip-rule="evenodd"/></svg>
+      <div><div class="alert-title">Lesson complete — great work</div><div class="alert-body">You've finished "Filtering with pandas". Your progress has been saved and your streak is now 5 days.</div></div>
+    </div>
+
+    <div class="alert alert-warning">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#D97706" width="20" height="20" style="flex-shrink:0;margin-top:1px"><path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003ZM12 8.25a.75.75 0 0 1 .75.75v3.75a.75.75 0 0 1-1.5 0V9a.75.75 0 0 1 .75-.75Zm0 8.25a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" clip-rule="evenodd"/></svg>
+      <div><div class="alert-title">Quiz attempt expires in 24 hours</div><div class="alert-body">You started the Module 3 quiz but haven't submitted. Your answers are saved — pick up where you left off.</div></div>
+    </div>
+
+    <div class="alert alert-error">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#DC2626" width="20" height="20" style="flex-shrink:0;margin-top:1px"><path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z" clip-rule="evenodd"/></svg>
+      <div><div class="alert-title">Code execution failed</div><div class="alert-body">There's a syntax error on line 4 — check that your parentheses are balanced and try running again.</div></div>
+    </div>
+
+  </div>
+
+  <div class="comp-spec">
+    <strong>Alert anatomy:</strong> border-radius <code>10px</code> · padding <code>14px 16px</code> · always leads with a solid Heroicons icon in semantic colour · title System sans 700 <code>13px</code> · body System sans 400 <code>12.5px</code> in a slightly darker tint of the semantic colour. Never use colour alone — the icon + title + body trio is always complete.
+  </div>
+
+</div>
+
+<div class="sec-block" id="s07">
+  <div class="sec-label">07 — Do's & Don'ts</div>
+
+  <!-- each rule: heading + 2-col live visual card pair -->
+
+  <!-- ─── LOGO 1: approved backgrounds ─── -->
+  <div class="dnd-category">Logo — Approved backgrounds</div>
+  <div class="dnd-grid">
+    <div class="dnd-card dnd-do">
+      <div class="dnd-head">✓ Do — Use on white, off-white, navy, blue</div>
+      <div class="dnd-body">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+          <div style="background:white;border:1px solid var(--s2);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="url(#dg1)"/><line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="12" r="4" fill="white"/><circle cx="27" cy="12" r="4" fill="white"/><circle cx="37" cy="12" r="4" fill="white"/><circle cx="49" cy="12" r="4" fill="white"/><circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/><circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/><circle cx="32" cy="27" r="5.2" fill="white"/><circle cx="32" cy="27" r="2.2" fill="url(#dg1)"/><rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/><circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/><circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="32" cy="52" r="4.8" fill="#FCD34D"/><circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/><defs><linearGradient id="dg1" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg></div>
+          <div style="background:var(--bg);border:1px solid var(--s2);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="url(#dg1b)"/><line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="12" r="4" fill="white"/><circle cx="27" cy="12" r="4" fill="white"/><circle cx="37" cy="12" r="4" fill="white"/><circle cx="49" cy="12" r="4" fill="white"/><circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/><circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/><circle cx="32" cy="27" r="5.2" fill="white"/><circle cx="32" cy="27" r="2.2" fill="url(#dg1b)"/><rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/><circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/><circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="32" cy="52" r="4.8" fill="#FCD34D"/><circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/><defs><linearGradient id="dg1b" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg></div>
+          <div style="background:var(--navy);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="url(#dg1c)"/><line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="12" r="4" fill="white"/><circle cx="27" cy="12" r="4" fill="white"/><circle cx="37" cy="12" r="4" fill="white"/><circle cx="49" cy="12" r="4" fill="white"/><circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/><circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/><circle cx="32" cy="27" r="5.2" fill="white"/><circle cx="32" cy="27" r="2.2" fill="url(#dg1c)"/><rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/><circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/><circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="32" cy="52" r="4.8" fill="#FCD34D"/><circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/><defs><linearGradient id="dg1c" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg></div>
+          <div style="background:var(--blue);border-radius:8px;padding:12px;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="url(#dg1d)"/><line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="12" r="4" fill="white"/><circle cx="27" cy="12" r="4" fill="white"/><circle cx="37" cy="12" r="4" fill="white"/><circle cx="49" cy="12" r="4" fill="white"/><circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/><circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/><circle cx="32" cy="27" r="5.2" fill="white"/><circle cx="32" cy="27" r="2.2" fill="url(#dg1d)"/><rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/><circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/><circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="32" cy="52" r="4.8" fill="#FCD34D"/><circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/><defs><linearGradient id="dg1d" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg></div>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:var(--s5)">White · Off-white · Navy · Brand blue — all approved.</p>
+      </div>
+    </div>
+    <div class="dnd-card dnd-dont">
+      <div class="dnd-head">✗ Don't — Distort, recolour, or busy backgrounds</div>
+      <div class="dnd-body">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+          <!-- stretched -->
+          <div style="background:var(--s1);border-radius:8px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid #FECACA">
+            <svg width="40" height="22" viewBox="0 0 64 64" fill="none" style="opacity:.7"><circle cx="32" cy="32" r="32" fill="url(#dg1e)"/><line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="12" r="4" fill="white"/><circle cx="49" cy="12" r="4" fill="white"/><circle cx="32" cy="27" r="5.2" fill="white"/><circle cx="32" cy="52" r="4.8" fill="#FCD34D"/><defs><linearGradient id="dg1e" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+            <span style="font-size:9.5px;color:#B91C1C;font-weight:600">Stretched</span>
+          </div>
+          <!-- recoloured -->
+          <div style="background:var(--s1);border-radius:8px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid #FECACA">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#DC2626"/><line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/><line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/><line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="12" r="4" fill="white"/><circle cx="49" cy="12" r="4" fill="white"/><circle cx="32" cy="27" r="5.2" fill="white"/><rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/><circle cx="32" cy="52" r="4.8" fill="white"/></svg>
+            <span style="font-size:9.5px;color:#B91C1C;font-weight:600">Wrong colour</span>
+          </div>
+          <!-- busy bg -->
+          <div style="background:repeating-linear-gradient(45deg,#e2e8f0,#e2e8f0 4px,#f1f5f9 4px,#f1f5f9 12px);border-radius:8px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1.5px solid #FECACA">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="url(#dg1f)"/><line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="27" r="5.2" fill="white"/><circle cx="32" cy="52" r="4.8" fill="#FCD34D"/><defs><linearGradient id="dg1f" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs></svg>
+            <span style="font-size:9.5px;color:#B91C1C;font-weight:600">Busy bg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── COLOUR 1: gradient on buttons ─── -->
+  <div class="dnd-category">Colour — Gradient belongs to the mark, not buttons</div>
+  <div class="dnd-grid">
+    <div class="dnd-card dnd-do">
+      <div class="dnd-head">✓ Do — Solid brand blue for all buttons</div>
+      <div class="dnd-body">
+        <div style="display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--s1);border-radius:10px">
+          <button class="btn btn-primary btn-md">Start learning →</button>
+          <button class="btn btn-primary btn-md">Enrol for free</button>
+          <button class="btn btn-secondary btn-md">Browse courses</button>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:var(--s5)">Solid #2563EB. Predictable, accessible, clearly interactive.</p>
+      </div>
+    </div>
+    <div class="dnd-card dnd-dont">
+      <div class="dnd-head">✗ Don't — Gradient on buttons or UI elements</div>
+      <div class="dnd-body">
+        <div style="display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--s1);border-radius:10px">
+          <button style="background:linear-gradient(90deg,#2563EB,#06B6D4);color:white;border:none;padding:9px 18px;border-radius:8px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;position:relative">Start learning →<span style="position:absolute;top:-6px;right:-6px;background:#DC2626;color:white;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span></button>
+          <button style="background:linear-gradient(90deg,#2563EB,#06B6D4);color:white;border:none;padding:9px 18px;border-radius:8px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;position:relative">Enrol for free<span style="position:absolute;top:-6px;right:-6px;background:#DC2626;color:white;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span></button>
+          <div style="height:6px;background:linear-gradient(90deg,#2563EB,#06B6D4);border-radius:99px;position:relative"><span style="position:absolute;top:-6px;right:-6px;background:#DC2626;color:white;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span></div>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:#B91C1C">Gradient dilutes the mark. Progress bars, borders, text — all off limits.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── COLOUR 2: amber overuse ─── -->
+  <div class="dnd-category">Colour — Teacher Amber: one use per screen</div>
+  <div class="dnd-grid">
+    <div class="dnd-card dnd-do">
+      <div class="dnd-head">✓ Do — One amber signal per screen</div>
+      <div class="dnd-body">
+        <div style="padding:16px;background:var(--s1);border-radius:10px;display:flex;flex-direction:column;gap:8px">
+          <div style="background:white;border:1.5px solid var(--s2);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FCD34D" width="18" height="18"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/></svg>
+            <span style="font-size:13px;font-weight:600;color:var(--navy)">Instructor-recommended</span>
+          </div>
+          <div style="background:white;border:1.5px solid var(--s2);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#64748B" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 3.741-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg>
+            <span style="font-size:13px;color:var(--s5)">Python for Data Science</span>
+          </div>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:var(--s5)">Amber appears once — as the instructor signal. Everything else is slate.</p>
+      </div>
+    </div>
+    <div class="dnd-card dnd-dont">
+      <div class="dnd-head">✗ Don't — Amber everywhere loses meaning</div>
+      <div class="dnd-body">
+        <div style="padding:16px;background:var(--s1);border-radius:10px;display:flex;flex-direction:column;gap:8px;position:relative">
+          <span style="position:absolute;top:8px;right:8px;background:#DC2626;color:white;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span>
+          <div style="background:white;border:1.5px solid #FDE68A;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FCD34D" width="18" height="18"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/></svg>
+            <span style="font-size:13px;font-weight:600;color:#92400E">Instructor pick</span>
+          </div>
+          <div style="background:#FEF9C3;border:1.5px solid #FDE68A;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FCD34D" width="18" height="18"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/></svg>
+            <span style="font-size:13px;color:#92400E">New lesson added</span>
+          </div>
+          <div style="background:#FEF9C3;border:1.5px solid #FDE68A;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FCD34D" width="18" height="18"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/></svg>
+            <span style="font-size:13px;color:#92400E">Popular this week</span>
+          </div>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:#B91C1C">When everything is amber, nothing stands out. The teacher signal disappears.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TYPOGRAPHY 1: Serif in wrong place ─── -->
+  <div class="dnd-category">Typography — Instrument Serif: display only</div>
+  <div class="dnd-grid">
+    <div class="dnd-card dnd-do">
+      <div class="dnd-head">✓ Do — Serif in H1 and display only</div>
+      <div class="dnd-body">
+        <div style="padding:16px;background:var(--s1);border-radius:10px">
+          <div style="font-family:'Instrument Serif',serif;font-size:24px;color:var(--navy);letter-spacing:-.4px;line-height:1.2;margin-bottom:6px">Filtering with <em style="color:var(--blue)">pandas</em></div>
+          <div style="font-size:15px;color:var(--s5);line-height:1.75;max-width:68ch;margin-bottom:12px">Once your DataFrame is loaded, boolean indexing lets you select rows that match a condition — the pattern behind most real data work.</div>
+          <button class="btn btn-primary btn-sm">Start lesson</button>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:var(--s5)">Serif headlines warm the page. System sans carries everything else.</p>
+      </div>
+    </div>
+    <div class="dnd-card dnd-dont">
+      <div class="dnd-head">✗ Don't — Serif in body text, buttons, or labels</div>
+      <div class="dnd-body">
+        <div style="padding:16px;background:var(--s1);border-radius:10px;position:relative">
+          <span style="position:absolute;top:8px;right:8px;background:#DC2626;color:white;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span>
+          <div style="font-family:'Instrument Serif',serif;font-size:24px;color:var(--navy);letter-spacing:-.4px;line-height:1.2;margin-bottom:6px">Filtering with pandas</div>
+          <div style="font-family:'Instrument Serif',serif;font-size:15px;color:var(--s5);line-height:1.65;margin-bottom:12px">Once your DataFrame is loaded, boolean indexing lets you select rows...</div>
+          <button style="font-family:'Instrument Serif',serif;background:var(--blue);color:white;border:none;padding:9px 18px;border-radius:8px;font-size:14px;cursor:pointer">Start lesson</button>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:#B91C1C">Serif body text is harder to read at 15px. Serif buttons look decorative, not interactive.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TYPOGRAPHY 2: body size ─── -->
+  <div class="dnd-category">Typography — 15px body floor for lesson content</div>
+  <div class="dnd-grid">
+    <div class="dnd-card dnd-do">
+      <div class="dnd-head">✓ Do — 15px / 1.75lh / 68ch max</div>
+      <div class="dnd-body">
+        <div style="padding:16px;background:var(--s1);border-radius:10px">
+          <div style="font-size:15px;color:var(--s5);line-height:1.75;max-width:68ch">A <span style="font-family:'DM Mono',monospace;font-size:13px;background:white;padding:1px 5px;border-radius:4px;border:1px solid var(--s2);color:var(--blue)">GROUP BY</span> clause collects rows that share a value in a column and lets you apply aggregate functions — like <span style="font-family:'DM Mono',monospace;font-size:13px;background:white;padding:1px 5px;border-radius:4px;border:1px solid var(--s2);color:var(--blue)">COUNT()</span> or <span style="font-family:'DM Mono',monospace;font-size:13px;background:white;padding:1px 5px;border-radius:4px;border:1px solid var(--s2);color:var(--blue)">AVG()</span> — to each group independently.</div>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:var(--s5)">Comfortable, readable. Learners can focus on content, not straining.</p>
+      </div>
+    </div>
+    <div class="dnd-card dnd-dont">
+      <div class="dnd-head">✗ Don't — 12–13px body in lesson context</div>
+      <div class="dnd-body">
+        <div style="padding:16px;background:var(--s1);border-radius:10px;position:relative">
+          <span style="position:absolute;top:8px;right:8px;background:#DC2626;color:white;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span>
+          <div style="font-size:12px;color:var(--s5);line-height:1.5">A <span style="font-family:'DM Mono',monospace;font-size:11px;background:white;padding:1px 4px;border-radius:3px;border:1px solid var(--s2);color:var(--blue)">GROUP BY</span> clause collects rows that share a value in a column and lets you apply aggregate functions — like <span style="font-family:'DM Mono',monospace;font-size:11px">COUNT()</span> or <span style="font-family:'DM Mono',monospace;font-size:11px">AVG()</span> — to each group independently. This is a core pattern in data analysis and something you will use in nearly every SQL query you write for real projects.</div>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:#B91C1C">Squinting at 12px through a code-heavy explanation causes real fatigue.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── ICONS 1: label pairing ─── -->
+  <div class="dnd-category">Icons — Always pair with a text label</div>
+  <div class="dnd-grid">
+    <div class="dnd-card dnd-do">
+      <div class="dnd-head">✓ Do — Icon + label together</div>
+      <div class="dnd-body">
+        <div style="padding:16px;background:var(--s1);border-radius:10px">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;gap:8px;padding:8px 10px">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
+              My courses
+            </button>
+            <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;gap:8px;padding:8px 10px">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+              Progress
+            </button>
+            <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;gap:8px;padding:8px 10px">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+              Profile
+            </button>
+          </div>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:var(--s5)">Icon + label = zero ambiguity. Everyone knows where they are.</p>
+      </div>
+    </div>
+    <div class="dnd-card dnd-dont">
+      <div class="dnd-head">✗ Don't — Icons alone (except search/close/play)</div>
+      <div class="dnd-body">
+        <div style="padding:16px;background:var(--s1);border-radius:10px;position:relative">
+          <span style="position:absolute;top:8px;right:8px;background:#DC2626;color:white;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span>
+          <div style="display:flex;gap:4px">
+            <button style="background:transparent;border:none;padding:8px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#64748B" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25"/></svg>
+            </button>
+            <button style="background:transparent;border:none;padding:8px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#64748B" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+            </button>
+            <button style="background:transparent;border:none;padding:8px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#64748B" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+            </button>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:#B91C1C">Which one is "courses"? Which is "progress"? A new learner can't tell.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── COMPONENTS 1: one primary CTA ─── -->
+  <div class="dnd-category">Components — One primary button per card</div>
+  <div class="dnd-grid">
+    <div class="dnd-card dnd-do">
+      <div class="dnd-head">✓ Do — Clear primary + optional secondary</div>
+      <div class="dnd-body">
+        <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;overflow:hidden">
+          <div style="height:72px;background:linear-gradient(135deg,#1e3a8a,#0e7490);display:flex;align-items:center;justify-content:center">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="rgba(255,255,255,.4)" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+          </div>
+          <div style="padding:14px">
+            <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">Pandas for beginners</div>
+            <div style="font-size:12px;color:var(--s5);margin-bottom:12px">Learn to filter, group, and reshape data.</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-primary btn-sm">Start lesson</button>
+              <button class="btn btn-secondary btn-sm">Save for later</button>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:var(--s5)">One blue primary. One white secondary. The hierarchy is instant.</p>
+      </div>
+    </div>
+    <div class="dnd-card dnd-dont">
+      <div class="dnd-head">✗ Don't — Two or more primary buttons</div>
+      <div class="dnd-body">
+        <div style="background:white;border:1.5px solid var(--s2);border-radius:12px;overflow:hidden;position:relative">
+          <span style="position:absolute;top:8px;right:8px;z-index:2;background:#DC2626;color:white;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span>
+          <div style="height:72px;background:linear-gradient(135deg,#1e3a8a,#0e7490);display:flex;align-items:center;justify-content:center">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="rgba(255,255,255,.4)" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+          </div>
+          <div style="padding:14px">
+            <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">Pandas for beginners</div>
+            <div style="font-size:12px;color:var(--s5);margin-bottom:12px">Learn to filter, group, and reshape data.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm">Start lesson</button>
+              <button class="btn btn-primary btn-sm">Save for later</button>
+              <button class="btn btn-primary btn-sm">Share</button>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:10px;font-size:11.5px;color:#B91C1C">Three blue buttons = no hierarchy. The learner doesn't know what to do first.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── VOICE: banned words ─── -->
+  <div class="dnd-category">Voice — Never talk down to learners</div>
+  <div class="dnd-grid">
+    <div class="dnd-card dnd-do">
+      <div class="dnd-head">✓ Do — Direct, respectful, specific</div>
+      <div class="dnd-body">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:var(--s1);border-radius:8px;padding:12px 14px">
+            <div style="font-size:11px;font-weight:700;color:var(--s4);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Error message</div>
+            <div style="font-size:13px;color:var(--navy)">Line 4 is missing a closing parenthesis. Add <span style="font-family:'DM Mono',monospace;font-size:12px;background:white;padding:1px 5px;border-radius:4px;border:1px solid var(--s2)">)</span> after the last argument and run again.</div>
+          </div>
+          <div style="background:var(--s1);border-radius:8px;padding:12px 14px">
+            <div style="font-size:11px;font-weight:700;color:var(--s4);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Lesson intro</div>
+            <div style="font-size:13px;color:var(--navy)">Window functions let you calculate across rows without collapsing them into groups. That distinction matters — and this lesson makes it concrete.</div>
+          </div>
+          <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:12px 14px">
+            <div style="font-size:11px;font-weight:700;color:#15803D;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Completion</div>
+            <div style="font-size:15px;color:#166534">Your query returned 847 rows in 0.002 seconds. That's the whole dataset filtered correctly — well done.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dnd-card dnd-dont">
+      <div class="dnd-head">✗ Don't — Condescending, vague, or corporate</div>
+      <div class="dnd-body">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:#FFF1F2;border:1px solid #FECACA;border-radius:8px;padding:12px 14px;position:relative">
+            <span style="position:absolute;top:8px;right:8px;background:#DC2626;color:white;border-radius:50%;width:14px;height:14px;font-size:8px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span>
+            <div style="font-size:11px;font-weight:700;color:#B91C1C;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Error message</div>
+            <div style="font-size:15px;color:#991B1B">An error occurred. Please try again.</div>
+          </div>
+          <div style="background:#FFF1F2;border:1px solid #FECACA;border-radius:8px;padding:12px 14px;position:relative">
+            <span style="position:absolute;top:8px;right:8px;background:#DC2626;color:white;border-radius:50%;width:14px;height:14px;font-size:8px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span>
+            <div style="font-size:11px;font-weight:700;color:#B91C1C;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Lesson intro</div>
+            <div style="font-size:15px;color:#991B1B">Simply use window functions to leverage row-level calculations and unlock the full potential of your SQL queries.</div>
+          </div>
+          <div style="background:#FFF1F2;border:1px solid #FECACA;border-radius:8px;padding:12px 14px;position:relative">
+            <span style="position:absolute;top:8px;right:8px;background:#DC2626;color:white;border-radius:50%;width:14px;height:14px;font-size:8px;display:flex;align-items:center;justify-content:center;font-weight:700">✗</span>
+            <div style="font-size:11px;font-weight:700;color:#B91C1C;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Completion</div>
+            <div style="font-size:15px;color:#991B1B">Great job! You've completed this lesson. Keep up the amazing work on your learning journey!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FINAL LOCKUP ── -->
+  <div class="final-lockup">
+    <div class="final-lockup-inner">
+      <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:20px">
+        <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="32" fill="url(#flg)"/>
+          <line x1="32" y1="36" x2="32" y2="27" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="32" y1="27" x2="21" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="32" y1="27" x2="43" y2="19" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="21" y1="19" x2="15" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <line x1="21" y1="19" x2="27" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <line x1="43" y1="19" x2="37" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <line x1="43" y1="19" x2="49" y2="12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="15" cy="12" r="4" fill="white"/><circle cx="27" cy="12" r="4" fill="white"/><circle cx="37" cy="12" r="4" fill="white"/><circle cx="49" cy="12" r="4" fill="white"/>
+          <circle cx="21" cy="19" r="3.4" fill="white" opacity=".9"/><circle cx="43" cy="19" r="3.4" fill="white" opacity=".9"/>
+          <circle cx="32" cy="27" r="5.2" fill="white"/><circle cx="32" cy="27" r="2.2" fill="url(#flg)"/>
+          <rect x="29.5" y="36" width="5" height="9" rx="2.5" fill="white"/>
+          <circle cx="18" cy="54" r="3.5" fill="white" opacity=".7"/><circle cx="26" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="32" cy="52" r="4.8" fill="#FCD34D"/><circle cx="38" cy="54" r="3.8" fill="white" opacity=".9"/><circle cx="46" cy="54" r="3.5" fill="white" opacity=".7"/>
+          <defs><linearGradient id="flg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+        </svg>
+        <div style="text-align:left">
+          <div style="font-family:inherit;font-size:22px;font-weight:700;color:white;letter-spacing:-.3px"><span style="color:white">Learn</span><span style="color:#93C5FD">Data</span><span style="color:rgba(255,255,255,.4)">Skills</span></div>
+          <div style="font-size:11px;color:rgba(255,255,255,.3);font-weight:500;letter-spacing:.5px;text-transform:uppercase;margin-top:2px">Brand Guidelines v1.0</div>
+        </div>
+      </div>
+      <div style="font-family:'Instrument Serif',serif;font-size:clamp(22px,3vw,34px);color:white;letter-spacing:-.5px;line-height:1.2;margin-bottom:12px">Free to learn. <em style="color:#93C5FD">Built to last.</em></div>
+      <div style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.7;max-width:460px;margin:0 auto 28px">Seven sections. One consistent brand. Every colour, typeface, icon, and component in this document exists to make learning tech skills feel accessible, credible, and human.</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap">
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px;font-size:11px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px"><span style="color:#4ade80">✓</span> 01 Logo</div>
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px;font-size:11px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px"><span style="color:#4ade80">✓</span> 02 Colour</div>
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px;font-size:11px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px"><span style="color:#4ade80">✓</span> 03 Typography</div>
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px;font-size:11px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px"><span style="color:#4ade80">✓</span> 04 Icons</div>
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px;font-size:11px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px"><span style="color:#4ade80">✓</span> 05 Voice</div>
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px;font-size:11px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px"><span style="color:#4ade80">✓</span> 06 Components</div>
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 14px;font-size:11px;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:5px"><span style="color:#4ade80">✓</span> 07 Do's & Don'ts</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+document.querySelectorAll('.sn-item').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
+</div><!-- /main -->
+</div><!-- /wrap -->
+
+<script>
+document.querySelectorAll('.sn-item').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
